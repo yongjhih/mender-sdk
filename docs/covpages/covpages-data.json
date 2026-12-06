@@ -1,0 +1,2933 @@
+{
+  "title": "mender-sdk Coverage",
+  "repoName": "yongjhih/mender-sdk",
+  "repoUrl": "https://github.com/yongjhih/mender-sdk",
+  "defaultBranch": "master",
+  "generatedAt": "2026-12-06T10:20:47.729Z",
+  "currentCommit": {
+    "sha": "8718b68dbd1886b5af7169e0d0251be73d5ca404",
+    "shortSha": "8718b68",
+    "message": "feat: modernize mender-sdk with uv, httpx, pydantic v2, tests, devcontainer, docker-wrapper, and docs",
+    "author": "Yongjhih Chen",
+    "date": "2026-12-06T10:20:36.000Z",
+    "branch": "master"
+  },
+  "summary": {
+    "lines": {
+      "total": 450,
+      "covered": 450,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 86,
+      "covered": 86,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 54,
+      "covered": 52,
+      "skipped": 2,
+      "pct": 96.3
+    }
+  },
+  "folders": {
+    "": {
+      "path": "",
+      "name": "root",
+      "lines": {
+        "total": 450,
+        "covered": 450,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 86,
+        "covered": 86,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 54,
+        "covered": 52,
+        "skipped": 2,
+        "pct": 96.3
+      },
+      "filesCount": 5,
+      "foldersCount": 1
+    },
+    "src": {
+      "path": "src",
+      "name": "src",
+      "lines": {
+        "total": 450,
+        "covered": 450,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 86,
+        "covered": 86,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 54,
+        "covered": 52,
+        "skipped": 2,
+        "pct": 96.3
+      },
+      "filesCount": 5,
+      "foldersCount": 1
+    },
+    "src/mender": {
+      "path": "src/mender",
+      "name": "mender",
+      "lines": {
+        "total": 450,
+        "covered": 450,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 86,
+        "covered": 86,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 54,
+        "covered": 52,
+        "skipped": 2,
+        "pct": 96.3
+      },
+      "filesCount": 5,
+      "foldersCount": 0
+    }
+  },
+  "files": {
+    "src/mender/__init__.py": {
+      "path": "src/mender/__init__.py",
+      "lines": {
+        "total": 8,
+        "covered": 8,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      },
+      "lineDetails": {
+        "3": {
+          "hits": 1
+        },
+        "5": {
+          "hits": 1
+        },
+        "7": {
+          "hits": 1
+        },
+        "8": {
+          "hits": 1
+        },
+        "9": {
+          "hits": 1
+        },
+        "21": {
+          "hits": 1
+        },
+        "22": {
+          "hits": 1
+        },
+        "26": {
+          "hits": 1
+        }
+      },
+      "sourceCode": "\"\"\"Typed Python SDK (sync + async) for the Mender Management API.\"\"\"\n\nfrom __future__ import annotations\n\nfrom importlib.metadata import PackageNotFoundError, version\n\nfrom mender.client import DEFAULT_SERVER_URL, AsyncMender, Mender\nfrom mender.errors import AuthenticationError, MenderAPIError, MenderError, NotAuthenticatedError\nfrom mender.models import (\n    Artifact,\n    ArtifactInfo,\n    Attribute,\n    AuthSet,\n    Deployment,\n    Device,\n    DeviceStatus,\n    InventoryDevice,\n    NewDeployment,\n)\n\ntry:\n    __version__ = version(\"mender-sdk\")\nexcept PackageNotFoundError:  # pragma: no cover\n    __version__ = \"0.1.0\"\n\n__all__ = [\n    \"DEFAULT_SERVER_URL\",\n    \"Artifact\",\n    \"ArtifactInfo\",\n    \"AsyncMender\",\n    \"Attribute\",\n    \"AuthSet\",\n    \"AuthenticationError\",\n    \"Deployment\",\n    \"Device\",\n    \"DeviceStatus\",\n    \"InventoryDevice\",\n    \"Mender\",\n    \"MenderAPIError\",\n    \"MenderError\",\n    \"NewDeployment\",\n    \"NotAuthenticatedError\",\n    \"__version__\",\n]\n"
+    },
+    "src/mender/cli.py": {
+      "path": "src/mender/cli.py",
+      "lines": {
+        "total": 73,
+        "covered": 73,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 3,
+        "covered": 3,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 20,
+        "covered": 19,
+        "skipped": 1,
+        "pct": 95
+      },
+      "lineDetails": {
+        "3": {
+          "hits": 1
+        },
+        "5": {
+          "hits": 1
+        },
+        "6": {
+          "hits": 1
+        },
+        "7": {
+          "hits": 1
+        },
+        "8": {
+          "hits": 1
+        },
+        "9": {
+          "hits": 1
+        },
+        "10": {
+          "hits": 1
+        },
+        "12": {
+          "hits": 1
+        },
+        "14": {
+          "hits": 1
+        },
+        "15": {
+          "hits": 1
+        },
+        "16": {
+          "hits": 1
+        },
+        "19": {
+          "hits": 1
+        },
+        "20": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "21": {
+          "hits": 1
+        },
+        "24": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "25": {
+          "hits": 1
+        },
+        "27": {
+          "hits": 1
+        },
+        "28": {
+          "hits": 1
+        },
+        "31": {
+          "hits": 1
+        },
+        "32": {
+          "hits": 1
+        },
+        "36": {
+          "hits": 1
+        },
+        "37": {
+          "hits": 1
+        },
+        "42": {
+          "hits": 1
+        },
+        "48": {
+          "hits": 1
+        },
+        "50": {
+          "hits": 1
+        },
+        "51": {
+          "hits": 1
+        },
+        "52": {
+          "hits": 1
+        },
+        "59": {
+          "hits": 1
+        },
+        "60": {
+          "hits": 1
+        },
+        "61": {
+          "hits": 1
+        },
+        "62": {
+          "hits": 1
+        },
+        "63": {
+          "hits": 1
+        },
+        "65": {
+          "hits": 1
+        },
+        "66": {
+          "hits": 1
+        },
+        "68": {
+          "hits": 1
+        },
+        "69": {
+          "hits": 1
+        },
+        "70": {
+          "hits": 1
+        },
+        "71": {
+          "hits": 1
+        },
+        "73": {
+          "hits": 1
+        },
+        "74": {
+          "hits": 1
+        },
+        "75": {
+          "hits": 1
+        },
+        "76": {
+          "hits": 1
+        },
+        "78": {
+          "hits": 1
+        },
+        "80": {
+          "hits": 1
+        },
+        "83": {
+          "hits": 1
+        },
+        "84": {
+          "hits": 1
+        },
+        "85": {
+          "hits": 1
+        },
+        "87": {
+          "hits": 1
+        },
+        "88": {
+          "hits": 1
+        },
+        "89": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "90": {
+          "hits": 1
+        },
+        "95": {
+          "hits": 1
+        },
+        "96": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "97": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "98": {
+          "hits": 1
+        },
+        "100": {
+          "hits": 1
+        },
+        "103": {
+          "hits": 1
+        },
+        "104": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "105": {
+          "hits": 1
+        },
+        "106": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "107": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "108": {
+          "hits": 1
+        },
+        "110": {
+          "hits": 1
+        },
+        "111": {
+          "hits": 1
+        },
+        "112": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "113": {
+          "hits": 1
+        },
+        "116": {
+          "hits": 1
+        },
+        "117": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 1
+          }
+        },
+        "118": {
+          "hits": 1
+        },
+        "119": {
+          "hits": 1
+        },
+        "120": {
+          "hits": 1
+        },
+        "121": {
+          "hits": 1
+        },
+        "123": {
+          "hits": 1
+        }
+      },
+      "functionDetails": [
+        {
+          "name": "28,_dump",
+          "line": 20,
+          "hits": 0
+        },
+        {
+          "name": "_dump",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "80,build_parser",
+          "line": 32,
+          "hits": 0
+        },
+        {
+          "name": "build_parser",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "123,main",
+          "line": 84,
+          "hits": 0
+        },
+        {
+          "name": "main",
+          "line": 0,
+          "hits": 1
+        }
+      ],
+      "sourceCode": "\"\"\"Minimal CLI for inspecting and managing a Mender server.\"\"\"\n\nfrom __future__ import annotations\n\nimport argparse\nimport getpass\nimport json\nimport sys\nfrom collections.abc import Sequence\nfrom typing import Any\n\nimport httpx\n\nfrom mender import __version__\nfrom mender.client import DEFAULT_SERVER_URL, Mender\nfrom mender.errors import MenderError\n\n\ndef _dump(data: Any) -> str:\n    if isinstance(data, list):\n        serialized = [\n            item.model_dump(mode=\"json\") if hasattr(item, \"model_dump\") else item for item in data\n        ]\n    elif hasattr(data, \"model_dump\"):\n        serialized = data.model_dump(mode=\"json\")\n    else:\n        serialized = data\n    return json.dumps(serialized, indent=2)\n\n\ndef build_parser() -> argparse.ArgumentParser:\n    parser = argparse.ArgumentParser(\n        prog=\"mender-sdk\",\n        description=\"CLI for the Mender Management API.\",\n    )\n    parser.add_argument(\"--version\", action=\"version\", version=f\"%(prog)s {__version__}\")\n    parser.add_argument(\n        \"--server\",\n        default=None,\n        help=f\"Mender server URL (default: $MENDER_SERVER_URL or {DEFAULT_SERVER_URL})\",\n    )\n    parser.add_argument(\n        \"--token\",\n        default=None,\n        help=\"Personal access token or JWT (default: $MENDER_TOKEN)\",\n    )\n\n    sub = parser.add_subparsers(dest=\"command\", required=True)\n\n    p_login = sub.add_parser(\"login\", help=\"Authenticate and print a JWT to stdout\")\n    p_login.add_argument(\"--username\", \"-u\", required=True, help=\"Account email / username\")\n    p_login.add_argument(\n        \"--password\",\n        \"-p\",\n        default=None,\n        help=\"Account password (prompts securely if omitted)\",\n    )\n\n    p_devices = sub.add_parser(\"devices\", help=\"List devices from device-auth\")\n    p_devices.add_argument(\"--status\", default=None, help=\"Filter by device status\")\n    p_devices.add_argument(\"--page\", type=int, default=1)\n    p_devices.add_argument(\"--per-page\", type=int, default=20)\n    p_devices.add_argument(\"--all\", action=\"store_true\", help=\"Fetch all pages\")\n\n    p_count = sub.add_parser(\"count\", help=\"Count devices in device-auth\")\n    p_count.add_argument(\"--status\", default=None, help=\"Filter by device status\")\n\n    p_inv = sub.add_parser(\"inventory\", help=\"List inventory devices\")\n    p_inv.add_argument(\"--page\", type=int, default=1)\n    p_inv.add_argument(\"--per-page\", type=int, default=20)\n    p_inv.add_argument(\"--all\", action=\"store_true\", help=\"Fetch all pages\")\n\n    p_dep = sub.add_parser(\"deployments\", help=\"List deployments\")\n    p_dep.add_argument(\"--status\", default=None, help=\"Filter by deployment status\")\n    p_dep.add_argument(\"--page\", type=int, default=1)\n    p_dep.add_argument(\"--per-page\", type=int, default=20)\n\n    sub.add_parser(\"artifacts\", help=\"List uploaded artifacts\")\n\n    return parser\n\n\ndef main(argv: Sequence[str] | None = None) -> int:\n    parser = build_parser()\n    args = parser.parse_args(argv)\n\n    try:\n        with Mender(server_url=args.server, token=args.token) as client:\n            if args.command == \"login\":\n                password = (\n                    args.password\n                    if args.password is not None\n                    else getpass.getpass(\"Mender password: \")\n                )\n                print(client.login(args.username, password))\n            elif args.command == \"devices\":\n                if args.all:\n                    result = list(client.iter_devices(status=args.status, per_page=args.per_page))\n                else:\n                    result = client.devices(\n                        status=args.status, page=args.page, per_page=args.per_page\n                    )\n                print(_dump(result))\n            elif args.command == \"count\":\n                print(client.count_devices(status=args.status))\n            elif args.command == \"inventory\":\n                if args.all:\n                    inv = list(client.iter_inventory(per_page=args.per_page))\n                else:\n                    inv = client.inventory(page=args.page, per_page=args.per_page)\n                print(_dump(inv))\n            elif args.command == \"deployments\":\n                deps = client.deployments(\n                    status=args.status, page=args.page, per_page=args.per_page\n                )\n                print(_dump(deps))\n            elif args.command == \"artifacts\":\n                print(_dump(client.artifacts()))\n    except (MenderError, httpx.HTTPError) as exc:\n        print(f\"error: {exc}\", file=sys.stderr)\n        return 1\n\n    return 0\n\n\nif __name__ == \"__main__\":  # pragma: no cover\n    raise SystemExit(main())\n"
+    },
+    "src/mender/client.py": {
+      "path": "src/mender/client.py",
+      "lines": {
+        "total": 272,
+        "covered": 272,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 80,
+        "covered": 80,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 26,
+        "covered": 26,
+        "skipped": 0,
+        "pct": 100
+      },
+      "lineDetails": {
+        "7": {
+          "hits": 1
+        },
+        "9": {
+          "hits": 1
+        },
+        "10": {
+          "hits": 1
+        },
+        "11": {
+          "hits": 1
+        },
+        "12": {
+          "hits": 1
+        },
+        "13": {
+          "hits": 1
+        },
+        "14": {
+          "hits": 1
+        },
+        "15": {
+          "hits": 1
+        },
+        "17": {
+          "hits": 1
+        },
+        "18": {
+          "hits": 1
+        },
+        "20": {
+          "hits": 1
+        },
+        "21": {
+          "hits": 1
+        },
+        "30": {
+          "hits": 1
+        },
+        "32": {
+          "hits": 1
+        },
+        "33": {
+          "hits": 1
+        },
+        "34": {
+          "hits": 1
+        },
+        "36": {
+          "hits": 1
+        },
+        "37": {
+          "hits": 1
+        },
+        "38": {
+          "hits": 1
+        },
+        "39": {
+          "hits": 1
+        },
+        "41": {
+          "hits": 1
+        },
+        "42": {
+          "hits": 1
+        },
+        "43": {
+          "hits": 1
+        },
+        "46": {
+          "hits": 1
+        },
+        "47": {
+          "hits": 1
+        },
+        "50": {
+          "hits": 1
+        },
+        "51": {
+          "hits": 1
+        },
+        "52": {
+          "hits": 1
+        },
+        "54": {
+          "hits": 1
+        },
+        "55": {
+          "hits": 1
+        },
+        "57": {
+          "hits": 1
+        },
+        "60": {
+          "hits": 1
+        },
+        "61": {
+          "hits": 1
+        },
+        "62": {
+          "hits": 1
+        },
+        "64": {
+          "hits": 1
+        },
+        "65": {
+          "hits": 1
+        },
+        "67": {
+          "hits": 1
+        },
+        "70": {
+          "hits": 1
+        },
+        "71": {
+          "hits": 1
+        },
+        "74": {
+          "hits": 1
+        },
+        "75": {
+          "hits": 1
+        },
+        "76": {
+          "hits": 1
+        },
+        "77": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "78": {
+          "hits": 1
+        },
+        "83": {
+          "hits": 1
+        },
+        "86": {
+          "hits": 1
+        },
+        "87": {
+          "hits": 1
+        },
+        "90": {
+          "hits": 1
+        },
+        "91": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "92": {
+          "hits": 1
+        },
+        "93": {
+          "hits": 1
+        },
+        "96": {
+          "hits": 1
+        },
+        "97": {
+          "hits": 1
+        },
+        "100": {
+          "hits": 1
+        },
+        "101": {
+          "hits": 1
+        },
+        "104": {
+          "hits": 1
+        },
+        "105": {
+          "hits": 1
+        },
+        "106": {
+          "hits": 1
+        },
+        "107": {
+          "hits": 1
+        },
+        "108": {
+          "hits": 1
+        },
+        "109": {
+          "hits": 1
+        },
+        "110": {
+          "hits": 1
+        },
+        "113": {
+          "hits": 1
+        },
+        "116": {
+          "hits": 1
+        },
+        "117": {
+          "hits": 1
+        },
+        "118": {
+          "hits": 1
+        },
+        "126": {
+          "hits": 1
+        },
+        "127": {
+          "hits": 1
+        },
+        "128": {
+          "hits": 1
+        },
+        "130": {
+          "hits": 1
+        },
+        "131": {
+          "hits": 1
+        },
+        "134": {
+          "hits": 1
+        },
+        "137": {
+          "hits": 1
+        },
+        "139": {
+          "hits": 1
+        },
+        "140": {
+          "hits": 1
+        },
+        "141": {
+          "hits": 1
+        },
+        "143": {
+          "hits": 1
+        },
+        "144": {
+          "hits": 1
+        },
+        "145": {
+          "hits": 1
+        },
+        "146": {
+          "hits": 1
+        },
+        "148": {
+          "hits": 1
+        },
+        "149": {
+          "hits": 1
+        },
+        "152": {
+          "hits": 1
+        },
+        "159": {
+          "hits": 1
+        },
+        "160": {
+          "hits": 1
+        },
+        "161": {
+          "hits": 1
+        },
+        "163": {
+          "hits": 1
+        },
+        "164": {
+          "hits": 1
+        },
+        "165": {
+          "hits": 1
+        },
+        "172": {
+          "hits": 1
+        },
+        "173": {
+          "hits": 1
+        },
+        "174": {
+          "hits": 1
+        },
+        "180": {
+          "hits": 1
+        },
+        "181": {
+          "hits": 1
+        },
+        "184": {
+          "hits": 1
+        },
+        "185": {
+          "hits": 1
+        },
+        "192": {
+          "hits": 1
+        },
+        "193": {
+          "hits": 1
+        },
+        "194": {
+          "hits": 1
+        },
+        "200": {
+          "hits": 1
+        },
+        "201": {
+          "hits": 1
+        },
+        "202": {
+          "hits": 1
+        },
+        "209": {
+          "hits": 1
+        },
+        "210": {
+          "hits": 1
+        },
+        "211": {
+          "hits": 1
+        },
+        "218": {
+          "hits": 1
+        },
+        "219": {
+          "hits": 1
+        },
+        "220": {
+          "hits": 1
+        },
+        "223": {
+          "hits": 1
+        },
+        "224": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "225": {
+          "hits": 1
+        },
+        "226": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "227": {
+          "hits": 1
+        },
+        "228": {
+          "hits": 1
+        },
+        "231": {
+          "hits": 1
+        },
+        "232": {
+          "hits": 1
+        },
+        "234": {
+          "hits": 1
+        },
+        "241": {
+          "hits": 1
+        },
+        "244": {
+          "hits": 1
+        },
+        "245": {
+          "hits": 1
+        },
+        "247": {
+          "hits": 1
+        },
+        "248": {
+          "hits": 1
+        },
+        "249": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "250": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "251": {
+          "hits": 1
+        },
+        "254": {
+          "hits": 1
+        },
+        "255": {
+          "hits": 1
+        },
+        "256": {
+          "hits": 1
+        },
+        "263": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "264": {
+          "hits": 1
+        },
+        "265": {
+          "hits": 1
+        },
+        "267": {
+          "hits": 1
+        },
+        "268": {
+          "hits": 1
+        },
+        "269": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "270": {
+          "hits": 1
+        },
+        "273": {
+          "hits": 1
+        },
+        "286": {
+          "hits": 1
+        },
+        "294": {
+          "hits": 1
+        },
+        "295": {
+          "hits": 1
+        },
+        "296": {
+          "hits": 1
+        },
+        "298": {
+          "hits": 1
+        },
+        "299": {
+          "hits": 1
+        },
+        "301": {
+          "hits": 1
+        },
+        "307": {
+          "hits": 1
+        },
+        "309": {
+          "hits": 1
+        },
+        "310": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "311": {
+          "hits": 1
+        },
+        "313": {
+          "hits": 1
+        },
+        "314": {
+          "hits": 1
+        },
+        "315": {
+          "hits": 1
+        },
+        "316": {
+          "hits": 1
+        },
+        "318": {
+          "hits": 1
+        },
+        "319": {
+          "hits": 1
+        },
+        "321": {
+          "hits": 1
+        },
+        "322": {
+          "hits": 1
+        },
+        "323": {
+          "hits": 1
+        },
+        "324": {
+          "hits": 1
+        },
+        "325": {
+          "hits": 1
+        },
+        "326": {
+          "hits": 1
+        },
+        "327": {
+          "hits": 1
+        },
+        "328": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "329": {
+          "hits": 1
+        },
+        "330": {
+          "hits": 1
+        },
+        "333": {
+          "hits": 1
+        },
+        "335": {
+          "hits": 1
+        },
+        "336": {
+          "hits": 1
+        },
+        "338": {
+          "hits": 1
+        },
+        "340": {
+          "hits": 1
+        },
+        "341": {
+          "hits": 1
+        },
+        "344": {
+          "hits": 1
+        },
+        "352": {
+          "hits": 1
+        },
+        "354": {
+          "hits": 1
+        },
+        "358": {
+          "hits": 1
+        },
+        "362": {
+          "hits": 1
+        },
+        "363": {
+          "hits": 1
+        },
+        "365": {
+          "hits": 1
+        },
+        "366": {
+          "hits": 1
+        },
+        "368": {
+          "hits": 1
+        },
+        "371": {
+          "hits": 1
+        },
+        "373": {
+          "hits": 1
+        },
+        "374": {
+          "hits": 1
+        },
+        "376": {
+          "hits": 1
+        },
+        "377": {
+          "hits": 1
+        },
+        "379": {
+          "hits": 1
+        },
+        "380": {
+          "hits": 1
+        },
+        "383": {
+          "hits": 1
+        },
+        "386": {
+          "hits": 1
+        },
+        "388": {
+          "hits": 1
+        },
+        "389": {
+          "hits": 1
+        },
+        "391": {
+          "hits": 1
+        },
+        "392": {
+          "hits": 1
+        },
+        "395": {
+          "hits": 1
+        },
+        "398": {
+          "hits": 1
+        },
+        "400": {
+          "hits": 1
+        },
+        "403": {
+          "hits": 1
+        },
+        "407": {
+          "hits": 1
+        },
+        "408": {
+          "hits": 1
+        },
+        "410": {
+          "hits": 1
+        },
+        "412": {
+          "hits": 1
+        },
+        "414": {
+          "hits": 1
+        },
+        "415": {
+          "hits": 1
+        },
+        "417": {
+          "hits": 1
+        },
+        "418": {
+          "hits": 1
+        },
+        "421": {
+          "hits": 1
+        },
+        "430": {
+          "hits": 1
+        },
+        "438": {
+          "hits": 1
+        },
+        "439": {
+          "hits": 1
+        },
+        "440": {
+          "hits": 1
+        },
+        "442": {
+          "hits": 1
+        },
+        "443": {
+          "hits": 1
+        },
+        "445": {
+          "hits": 1
+        },
+        "451": {
+          "hits": 1
+        },
+        "453": {
+          "hits": 1
+        },
+        "454": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "455": {
+          "hits": 1
+        },
+        "457": {
+          "hits": 1
+        },
+        "458": {
+          "hits": 1
+        },
+        "459": {
+          "hits": 1
+        },
+        "460": {
+          "hits": 1
+        },
+        "462": {
+          "hits": 1
+        },
+        "463": {
+          "hits": 1
+        },
+        "465": {
+          "hits": 1
+        },
+        "468": {
+          "hits": 1
+        },
+        "469": {
+          "hits": 1
+        },
+        "470": {
+          "hits": 1
+        },
+        "471": {
+          "hits": 1
+        },
+        "472": {
+          "hits": 1
+        },
+        "473": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "474": {
+          "hits": 1
+        },
+        "475": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "476": {
+          "hits": 1
+        },
+        "477": {
+          "hits": 1
+        },
+        "480": {
+          "hits": 1
+        },
+        "481": {
+          "hits": 1
+        },
+        "482": {
+          "hits": 1
+        },
+        "484": {
+          "hits": 1
+        },
+        "485": {
+          "hits": 1
+        },
+        "486": {
+          "hits": 1
+        },
+        "489": {
+          "hits": 1
+        },
+        "496": {
+          "hits": 1
+        },
+        "498": {
+          "hits": 1
+        },
+        "501": {
+          "hits": 1
+        },
+        "505": {
+          "hits": 1
+        },
+        "506": {
+          "hits": 1
+        },
+        "508": {
+          "hits": 1
+        },
+        "509": {
+          "hits": 1
+        },
+        "511": {
+          "hits": 1
+        },
+        "514": {
+          "hits": 1
+        },
+        "516": {
+          "hits": 1
+        },
+        "517": {
+          "hits": 1
+        },
+        "519": {
+          "hits": 1
+        },
+        "520": {
+          "hits": 1
+        },
+        "522": {
+          "hits": 1
+        },
+        "523": {
+          "hits": 1
+        },
+        "526": {
+          "hits": 1
+        },
+        "529": {
+          "hits": 1
+        },
+        "531": {
+          "hits": 1
+        },
+        "532": {
+          "hits": 1
+        },
+        "534": {
+          "hits": 1
+        },
+        "535": {
+          "hits": 1
+        },
+        "538": {
+          "hits": 1
+        },
+        "541": {
+          "hits": 1
+        },
+        "545": {
+          "hits": 1
+        },
+        "548": {
+          "hits": 1
+        },
+        "552": {
+          "hits": 1
+        },
+        "553": {
+          "hits": 1
+        },
+        "555": {
+          "hits": 1
+        },
+        "556": {
+          "hits": 1
+        },
+        "558": {
+          "hits": 1
+        },
+        "559": {
+          "hits": 1
+        },
+        "561": {
+          "hits": 1
+        },
+        "562": {
+          "hits": 1
+        }
+      },
+      "functionDetails": [
+        {
+          "name": "47,_none",
+          "line": 47,
+          "hits": 0
+        },
+        {
+          "name": "_none",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "57,_parse_list",
+          "line": 52,
+          "hits": 0
+        },
+        {
+          "name": "_parse_list",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "55,_parse_list.parse",
+          "line": 55,
+          "hits": 0
+        },
+        {
+          "name": "_parse_list.parse",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "67,_parse_one",
+          "line": 62,
+          "hits": 0
+        },
+        {
+          "name": "_parse_one",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "65,_parse_one.parse",
+          "line": 65,
+          "hits": 0
+        },
+        {
+          "name": "_parse_one.parse",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "71,_parse_count",
+          "line": 71,
+          "hits": 0
+        },
+        {
+          "name": "_parse_count",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "83,_parse_location_id",
+          "line": 75,
+          "hits": 0
+        },
+        {
+          "name": "_parse_location_id",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "87,_seg",
+          "line": 87,
+          "hits": 0
+        },
+        {
+          "name": "_seg",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "93,_status_value",
+          "line": 91,
+          "hits": 0
+        },
+        {
+          "name": "_status_value",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "97,_drop_none",
+          "line": 97,
+          "hits": 0
+        },
+        {
+          "name": "_drop_none",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "124,_Endpoints.login",
+          "line": 118,
+          "hits": 0
+        },
+        {
+          "name": "_Endpoints.login",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "128,_Endpoints.logout",
+          "line": 128,
+          "hits": 0
+        },
+        {
+          "name": "_Endpoints.logout",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "137,_Endpoints.devices",
+          "line": 134,
+          "hits": 0
+        },
+        {
+          "name": "_Endpoints.devices",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "141,_Endpoints.device",
+          "line": 141,
+          "hits": 0
+        },
+        {
+          "name": "_Endpoints.device",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "146,_Endpoints.count_devices",
+          "line": 145,
+          "hits": 0
+        },
+        {
+          "name": "_Endpoints.count_devices",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "157,_Endpoints.set_auth_status",
+          "line": 152,
+          "hits": 0
+        },
+        {
+          "name": "_Endpoints.set_auth_status",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "161,_Endpoints.decommission",
+          "line": 161,
+          "hits": 0
+        },
+        {
+          "name": "_Endpoints.decommission",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "170,_Endpoints.inventory",
+          "line": 165,
+          "hits": 0
+        },
+        {
+          "name": "_Endpoints.inventory",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "178,_Endpoints.inventory_device",
+          "line": 174,
+          "hits": 0
+        },
+        {
+          "name": "_Endpoints.inventory_device",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "190,_Endpoints.deployments",
+          "line": 184,
+          "hits": 0
+        },
+        {
+          "name": "_Endpoints.deployments",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "198,_Endpoints.deployment",
+          "line": 194,
+          "hits": 0
+        },
+        {
+          "name": "_Endpoints.deployment",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "207,_Endpoints.create_deployment",
+          "line": 202,
+          "hits": 0
+        },
+        {
+          "name": "_Endpoints.create_deployment",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "216,_Endpoints.abort_deployment",
+          "line": 211,
+          "hits": 0
+        },
+        {
+          "name": "_Endpoints.abort_deployment",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "220,_Endpoints.artifacts",
+          "line": 220,
+          "hits": 0
+        },
+        {
+          "name": "_Endpoints.artifacts",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "228,_has_next_page",
+          "line": 224,
+          "hits": 0
+        },
+        {
+          "name": "_has_next_page",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "245,_BaseClient.__init__",
+          "line": 241,
+          "hits": 0
+        },
+        {
+          "name": "_BaseClient.__init__",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "265,_BaseClient._request",
+          "line": 248,
+          "hits": 0
+        },
+        {
+          "name": "_BaseClient._request",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "270,_BaseClient._check",
+          "line": 269,
+          "hits": 0
+        },
+        {
+          "name": "_BaseClient._check",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "296,Mender.__init__",
+          "line": 294,
+          "hits": 0
+        },
+        {
+          "name": "Mender.__init__",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "299,Mender.__enter__",
+          "line": 299,
+          "hits": 0
+        },
+        {
+          "name": "Mender.__enter__",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "307,Mender.__exit__",
+          "line": 307,
+          "hits": 0
+        },
+        {
+          "name": "Mender.__exit__",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "311,Mender.close",
+          "line": 310,
+          "hits": 0
+        },
+        {
+          "name": "Mender.close",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "316,Mender._send_raw",
+          "line": 314,
+          "hits": 0
+        },
+        {
+          "name": "Mender._send_raw",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "319,Mender._send",
+          "line": 319,
+          "hits": 0
+        },
+        {
+          "name": "Mender._send",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "330,Mender._paginate",
+          "line": 322,
+          "hits": 0
+        },
+        {
+          "name": "Mender._paginate",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "336,Mender.login",
+          "line": 334,
+          "hits": 0
+        },
+        {
+          "name": "Mender.login",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "341,Mender.logout",
+          "line": 339,
+          "hits": 0
+        },
+        {
+          "name": "Mender.logout",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "352,Mender.devices",
+          "line": 351,
+          "hits": 0
+        },
+        {
+          "name": "Mender.devices",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "360,Mender.iter_devices",
+          "line": 357,
+          "hits": 0
+        },
+        {
+          "name": "Mender.iter_devices",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "363,Mender.device",
+          "line": 363,
+          "hits": 0
+        },
+        {
+          "name": "Mender.device",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "366,Mender.count_devices",
+          "line": 366,
+          "hits": 0
+        },
+        {
+          "name": "Mender.count_devices",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "371,Mender.set_auth_status",
+          "line": 371,
+          "hits": 0
+        },
+        {
+          "name": "Mender.set_auth_status",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "374,Mender.accept",
+          "line": 374,
+          "hits": 0
+        },
+        {
+          "name": "Mender.accept",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "377,Mender.reject",
+          "line": 377,
+          "hits": 0
+        },
+        {
+          "name": "Mender.reject",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "380,Mender.decommission",
+          "line": 380,
+          "hits": 0
+        },
+        {
+          "name": "Mender.decommission",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "386,Mender.inventory",
+          "line": 386,
+          "hits": 0
+        },
+        {
+          "name": "Mender.inventory",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "389,Mender.iter_inventory",
+          "line": 389,
+          "hits": 0
+        },
+        {
+          "name": "Mender.iter_inventory",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "392,Mender.inventory_device",
+          "line": 392,
+          "hits": 0
+        },
+        {
+          "name": "Mender.inventory_device",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "398,Mender.deployments",
+          "line": 398,
+          "hits": 0
+        },
+        {
+          "name": "Mender.deployments",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "405,Mender.iter_deployments",
+          "line": 403,
+          "hits": 0
+        },
+        {
+          "name": "Mender.iter_deployments",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "408,Mender.deployment",
+          "line": 408,
+          "hits": 0
+        },
+        {
+          "name": "Mender.deployment",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "412,Mender.create_deployment",
+          "line": 411,
+          "hits": 0
+        },
+        {
+          "name": "Mender.create_deployment",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "415,Mender.abort_deployment",
+          "line": 415,
+          "hits": 0
+        },
+        {
+          "name": "Mender.abort_deployment",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "418,Mender.artifacts",
+          "line": 418,
+          "hits": 0
+        },
+        {
+          "name": "Mender.artifacts",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "440,AsyncMender.__init__",
+          "line": 438,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.__init__",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "443,AsyncMender.__aenter__",
+          "line": 443,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.__aenter__",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "451,AsyncMender.__aexit__",
+          "line": 451,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.__aexit__",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "455,AsyncMender.aclose",
+          "line": 454,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.aclose",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "460,AsyncMender._send_raw",
+          "line": 458,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender._send_raw",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "463,AsyncMender._send",
+          "line": 463,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender._send",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "477,AsyncMender._paginate",
+          "line": 468,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender._paginate",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "482,AsyncMender.login",
+          "line": 481,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.login",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "486,AsyncMender.logout",
+          "line": 485,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.logout",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "496,AsyncMender.devices",
+          "line": 496,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.devices",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "503,AsyncMender.iter_devices",
+          "line": 501,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.iter_devices",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "506,AsyncMender.device",
+          "line": 506,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.device",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "509,AsyncMender.count_devices",
+          "line": 509,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.count_devices",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "514,AsyncMender.set_auth_status",
+          "line": 514,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.set_auth_status",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "517,AsyncMender.accept",
+          "line": 517,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.accept",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "520,AsyncMender.reject",
+          "line": 520,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.reject",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "523,AsyncMender.decommission",
+          "line": 523,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.decommission",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "529,AsyncMender.inventory",
+          "line": 529,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.inventory",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "532,AsyncMender.iter_inventory",
+          "line": 532,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.iter_inventory",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "535,AsyncMender.inventory_device",
+          "line": 535,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.inventory_device",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "543,AsyncMender.deployments",
+          "line": 541,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.deployments",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "550,AsyncMender.iter_deployments",
+          "line": 548,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.iter_deployments",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "553,AsyncMender.deployment",
+          "line": 553,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.deployment",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "556,AsyncMender.create_deployment",
+          "line": 556,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.create_deployment",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "559,AsyncMender.abort_deployment",
+          "line": 559,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.abort_deployment",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "562,AsyncMender.artifacts",
+          "line": 562,
+          "hits": 0
+        },
+        {
+          "name": "AsyncMender.artifacts",
+          "line": 0,
+          "hits": 1
+        }
+      ],
+      "sourceCode": "\"\"\"Synchronous and asynchronous clients for the Mender Management API.\n\nBoth clients share the same endpoint definitions (:class:`_Call` builders below),\nso the sync and async surfaces can never drift apart.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport functools\nimport os\nfrom collections.abc import AsyncIterator, Callable, Iterator\nfrom dataclasses import dataclass, field\nfrom types import TracebackType\nfrom typing import Any, Generic, TypeVar\nfrom urllib.parse import quote\n\nimport httpx\nfrom pydantic import TypeAdapter\n\nfrom mender.errors import MenderAPIError, NotAuthenticatedError\nfrom mender.models import (\n    Artifact,\n    Deployment,\n    Device,\n    DeviceStatus,\n    InventoryDevice,\n    NewDeployment,\n)\n\n__all__ = [\"DEFAULT_SERVER_URL\", \"AsyncMender\", \"Mender\"]\n\nDEFAULT_SERVER_URL = \"https://hosted.mender.io\"\nDEFAULT_TIMEOUT = 30.0\nDEFAULT_PER_PAGE = 20\n\n_USERADM = \"/api/management/v1/useradm\"\n_DEVAUTH = \"/api/management/v2/devauth\"\n_INVENTORY = \"/api/management/v1/inventory\"\n_DEPLOYMENTS = \"/api/management/v1/deployments\"\n\nT = TypeVar(\"T\")\nSelfT = TypeVar(\"SelfT\", bound=\"_BaseClient[Any]\")\nClientT = TypeVar(\"ClientT\", httpx.Client, httpx.AsyncClient)\n\n\ndef _none(_: httpx.Response) -> None:\n    return None\n\n\n@functools.cache\ndef _parse_list(model: type[T]) -> Callable[[httpx.Response], list[T]]:\n    adapter = TypeAdapter(list[model])  # type: ignore[valid-type]\n\n    def parse(response: httpx.Response) -> list[T]:\n        return adapter.validate_python(response.json())\n\n    return parse\n\n\n@functools.cache\ndef _parse_one(model: type[T]) -> Callable[[httpx.Response], T]:\n    adapter = TypeAdapter(model)\n\n    def parse(response: httpx.Response) -> T:\n        return adapter.validate_python(response.json())\n\n    return parse\n\n\ndef _parse_count(response: httpx.Response) -> int:\n    return int(response.json()[\"count\"])\n\n\ndef _parse_location_id(response: httpx.Response) -> str:\n    location = str(response.headers.get(\"Location\", \"\")).rstrip(\"/\")\n    resource_id = location.rsplit(\"/\", 1)[-1]\n    if not resource_id:\n        raise MenderAPIError(\n            response.status_code,\n            \"Server response missing Location header with resource id\",\n            response=response,\n        )\n    return resource_id\n\n\ndef _seg(value: str) -> str:\n    return quote(value, safe=\"\")\n\n\ndef _status_value(status: DeviceStatus | str | None) -> str | None:\n    if status is None:\n        return None\n    return status.value if isinstance(status, DeviceStatus) else status\n\n\ndef _drop_none(params: dict[str, Any]) -> dict[str, Any]:\n    return {k: v for k, v in params.items() if v is not None}\n\n\n@dataclass(frozen=True)\nclass _Call(Generic[T]):\n    \"\"\"A fully described API call: what to send and how to read the answer.\"\"\"\n\n    method: str\n    path: str\n    parse: Callable[[httpx.Response], T]\n    params: dict[str, Any] = field(default_factory=dict)\n    json: Any = None\n    auth: httpx.Auth | None = None\n    authenticated: bool = True\n\n\nclass _Endpoints:\n    \"\"\"Pure builders for every supported endpoint. No I/O happens here.\"\"\"\n\n    @staticmethod\n    def login(username: str, password: str) -> _Call[str]:\n        return _Call(\n            \"POST\",\n            f\"{_USERADM}/auth/login\",\n            parse=lambda r: r.text.strip(),\n            auth=httpx.BasicAuth(username, password),\n            authenticated=False,\n        )\n\n    @staticmethod\n    def logout() -> _Call[None]:\n        return _Call(\"POST\", f\"{_USERADM}/auth/logout\", parse=_none)\n\n    @staticmethod\n    def devices(\n        *, status: DeviceStatus | str | None, page: int, per_page: int\n    ) -> _Call[list[Device]]:\n        params = _drop_none(\n            {\"status\": _status_value(status), \"page\": page, \"per_page\": per_page}\n        )\n        return _Call(\"GET\", f\"{_DEVAUTH}/devices\", parse=_parse_list(Device), params=params)\n\n    @staticmethod\n    def device(device_id: str) -> _Call[Device]:\n        return _Call(\"GET\", f\"{_DEVAUTH}/devices/{_seg(device_id)}\", parse=_parse_one(Device))\n\n    @staticmethod\n    def count_devices(status: DeviceStatus | str | None) -> _Call[int]:\n        params = _drop_none({\"status\": _status_value(status)})\n        return _Call(\"GET\", f\"{_DEVAUTH}/devices/count\", parse=_parse_count, params=params)\n\n    @staticmethod\n    def set_auth_status(\n        device_id: str, auth_set_id: str, status: DeviceStatus | str\n    ) -> _Call[None]:\n        return _Call(\n            \"PUT\",\n            f\"{_DEVAUTH}/devices/{_seg(device_id)}/auth/{_seg(auth_set_id)}/status\",\n            parse=_none,\n            json={\"status\": _status_value(status)},\n        )\n\n    @staticmethod\n    def decommission(device_id: str) -> _Call[None]:\n        return _Call(\"DELETE\", f\"{_DEVAUTH}/devices/{_seg(device_id)}\", parse=_none)\n\n    @staticmethod\n    def inventory(*, page: int, per_page: int) -> _Call[list[InventoryDevice]]:\n        return _Call(\n            \"GET\",\n            f\"{_INVENTORY}/devices\",\n            parse=_parse_list(InventoryDevice),\n            params={\"page\": page, \"per_page\": per_page},\n        )\n\n    @staticmethod\n    def inventory_device(device_id: str) -> _Call[InventoryDevice]:\n        return _Call(\n            \"GET\",\n            f\"{_INVENTORY}/devices/{_seg(device_id)}\",\n            parse=_parse_one(InventoryDevice),\n        )\n\n    @staticmethod\n    def deployments(\n        *, status: str | None, page: int, per_page: int\n    ) -> _Call[list[Deployment]]:\n        params = _drop_none({\"status\": status, \"page\": page, \"per_page\": per_page})\n        return _Call(\n            \"GET\",\n            f\"{_DEPLOYMENTS}/deployments\",\n            parse=_parse_list(Deployment),\n            params=params,\n        )\n\n    @staticmethod\n    def deployment(deployment_id: str) -> _Call[Deployment]:\n        return _Call(\n            \"GET\",\n            f\"{_DEPLOYMENTS}/deployments/{_seg(deployment_id)}\",\n            parse=_parse_one(Deployment),\n        )\n\n    @staticmethod\n    def create_deployment(body: NewDeployment) -> _Call[str]:\n        return _Call(\n            \"POST\",\n            f\"{_DEPLOYMENTS}/deployments\",\n            parse=_parse_location_id,\n            json=body.model_dump(exclude_none=True),\n        )\n\n    @staticmethod\n    def abort_deployment(deployment_id: str) -> _Call[None]:\n        return _Call(\n            \"PUT\",\n            f\"{_DEPLOYMENTS}/deployments/{_seg(deployment_id)}/status\",\n            parse=_none,\n            json={\"status\": \"aborted\"},\n        )\n\n    @staticmethod\n    def artifacts() -> _Call[list[Artifact]]:\n        return _Call(\"GET\", f\"{_DEPLOYMENTS}/artifacts\", parse=_parse_list(Artifact))\n\n\ndef _has_next_page(response: httpx.Response, items: int, per_page: int) -> bool:\n    if \"next\" in response.links:\n        return True\n    if response.headers.get(\"Link\") is not None:\n        return False  # server paginates via Link and there is no \"next\"\n    return items >= per_page\n\n\nclass _BaseClient(Generic[ClientT]):\n    _http: ClientT\n\n    def __init__(\n        self,\n        server_url: str | None = None,\n        *,\n        token: str | None = None,\n        timeout: float = DEFAULT_TIMEOUT,\n    ) -> None:\n        self.server_url = (\n            server_url or os.environ.get(\"MENDER_SERVER_URL\") or DEFAULT_SERVER_URL\n        ).rstrip(\"/\")\n        self.token: str | None = token or os.environ.get(\"MENDER_TOKEN\") or None\n        self.timeout = timeout\n\n    def _request(self, call: _Call[Any]) -> httpx.Request:\n        headers = {\"Accept\": \"application/json\"}\n        if call.authenticated:\n            if not self.token:\n                raise NotAuthenticatedError(\n                    \"No token: call login() first or pass token= / set MENDER_TOKEN\"\n                )\n            headers[\"Authorization\"] = f\"Bearer {self.token}\"\n        url = call.path if str(self._http.base_url) else f\"{self.server_url}{call.path}\"\n        request = self._http.build_request(\n            call.method,\n            url,\n            params=call.params or None,\n            json=call.json,\n            headers=headers,\n        )\n        if call.auth is not None:\n            request = next(call.auth.auth_flow(request))\n        return request\n\n    @staticmethod\n    def _check(response: httpx.Response) -> None:\n        if response.is_error:\n            raise MenderAPIError.from_response(response)\n\n\nclass Mender(_BaseClient[httpx.Client]):\n    \"\"\"Blocking client for the Mender Management API.\n\n    >>> with Mender(\"https://hosted.mender.io\") as mender:  # doctest: +SKIP\n    ...     mender.login(\"me@example.com\", \"secret\")\n    ...     for device in mender.iter_devices(status=\"accepted\"):\n    ...         print(device.id)\n\n    ``server_url`` and ``token`` default to the ``MENDER_SERVER_URL`` and\n    ``MENDER_TOKEN`` environment variables. Pass ``http_client`` to supply your own\n    configured :class:`httpx.Client` (proxies, custom CA, transports for tests…).\n    \"\"\"\n\n    def __init__(\n        self,\n        server_url: str | None = None,\n        *,\n        token: str | None = None,\n        timeout: float = DEFAULT_TIMEOUT,\n        http_client: httpx.Client | None = None,\n    ) -> None:\n        super().__init__(server_url, token=token, timeout=timeout)\n        self._owns_http = http_client is None\n        self._http = http_client or httpx.Client(base_url=self.server_url, timeout=timeout)\n\n    def __enter__(self) -> Mender:\n        return self\n\n    def __exit__(\n        self,\n        exc_type: type[BaseException] | None,\n        exc: BaseException | None,\n        tb: TracebackType | None,\n    ) -> None:\n        self.close()\n\n    def close(self) -> None:\n        if self._owns_http:\n            self._http.close()\n\n    def _send_raw(self, call: _Call[Any]) -> httpx.Response:\n        response = self._http.send(self._request(call))\n        self._check(response)\n        return response\n\n    def _send(self, call: _Call[T]) -> T:\n        return call.parse(self._send_raw(call))\n\n    def _paginate(self, build: Callable[[int], _Call[list[T]]], per_page: int) -> Iterator[T]:\n        page = 1\n        while True:\n            call = build(page)\n            response = self._send_raw(call)\n            items = call.parse(response)\n            yield from items\n            if not items or not _has_next_page(response, len(items), per_page):\n                return\n            page += 1\n\n    # -- auth ---------------------------------------------------------------\n    def login(self, username: str, password: str) -> str:\n        \"\"\"Exchange credentials for a JWT, store it on the client and return it.\"\"\"\n        self.token = self._send(_Endpoints.login(username, password))\n        return self.token\n\n    def logout(self) -> None:\n        \"\"\"Invalidate the current token on the server and forget it locally.\"\"\"\n        self._send(_Endpoints.logout())\n        self.token = None\n\n    # -- device auth ----------------------------------------------------------\n    def devices(\n        self,\n        *,\n        status: DeviceStatus | str | None = None,\n        page: int = 1,\n        per_page: int = DEFAULT_PER_PAGE,\n    ) -> list[Device]:\n        \"\"\"Return one page of devices.\"\"\"\n        return self._send(_Endpoints.devices(status=status, page=page, per_page=per_page))\n\n    def iter_devices(\n        self, *, status: DeviceStatus | str | None = None, per_page: int = 100\n    ) -> Iterator[Device]:\n        \"\"\"Iterate over every device, transparently following pages.\"\"\"\n        return self._paginate(\n            lambda p: _Endpoints.devices(status=status, page=p, per_page=per_page), per_page\n        )\n\n    def device(self, device_id: str) -> Device:\n        return self._send(_Endpoints.device(device_id))\n\n    def count_devices(self, *, status: DeviceStatus | str | None = None) -> int:\n        return self._send(_Endpoints.count_devices(status))\n\n    def set_auth_status(\n        self, device_id: str, auth_set_id: str, status: DeviceStatus | str\n    ) -> None:\n        self._send(_Endpoints.set_auth_status(device_id, auth_set_id, status))\n\n    def accept(self, device_id: str, auth_set_id: str) -> None:\n        self.set_auth_status(device_id, auth_set_id, DeviceStatus.ACCEPTED)\n\n    def reject(self, device_id: str, auth_set_id: str) -> None:\n        self.set_auth_status(device_id, auth_set_id, DeviceStatus.REJECTED)\n\n    def decommission(self, device_id: str) -> None:\n        self._send(_Endpoints.decommission(device_id))\n\n    # -- inventory --------------------------------------------------------------\n    def inventory(\n        self, *, page: int = 1, per_page: int = DEFAULT_PER_PAGE\n    ) -> list[InventoryDevice]:\n        return self._send(_Endpoints.inventory(page=page, per_page=per_page))\n\n    def iter_inventory(self, *, per_page: int = 100) -> Iterator[InventoryDevice]:\n        return self._paginate(lambda p: _Endpoints.inventory(page=p, per_page=per_page), per_page)\n\n    def inventory_device(self, device_id: str) -> InventoryDevice:\n        return self._send(_Endpoints.inventory_device(device_id))\n\n    # -- deployments ------------------------------------------------------------\n    def deployments(\n        self, *, status: str | None = None, page: int = 1, per_page: int = DEFAULT_PER_PAGE\n    ) -> list[Deployment]:\n        return self._send(_Endpoints.deployments(status=status, page=page, per_page=per_page))\n\n    def iter_deployments(\n        self, *, status: str | None = None, per_page: int = 100\n    ) -> Iterator[Deployment]:\n        return self._paginate(\n            lambda p: _Endpoints.deployments(status=status, page=p, per_page=per_page), per_page\n        )\n\n    def deployment(self, deployment_id: str) -> Deployment:\n        return self._send(_Endpoints.deployment(deployment_id))\n\n    def create_deployment(self, deployment: NewDeployment) -> str:\n        \"\"\"Create a deployment and return its id.\"\"\"\n        return self._send(_Endpoints.create_deployment(deployment))\n\n    def abort_deployment(self, deployment_id: str) -> None:\n        self._send(_Endpoints.abort_deployment(deployment_id))\n\n    def artifacts(self) -> list[Artifact]:\n        return self._send(_Endpoints.artifacts())\n\n\nclass AsyncMender(_BaseClient[httpx.AsyncClient]):\n    \"\"\"Asyncio client for the Mender Management API. Mirrors :class:`Mender`.\n\n    >>> async with AsyncMender() as mender:  # doctest: +SKIP\n    ...     await mender.login(\"me@example.com\", \"secret\")\n    ...     async for device in mender.iter_devices():\n    ...         print(device.id)\n    \"\"\"\n\n    def __init__(\n        self,\n        server_url: str | None = None,\n        *,\n        token: str | None = None,\n        timeout: float = DEFAULT_TIMEOUT,\n        http_client: httpx.AsyncClient | None = None,\n    ) -> None:\n        super().__init__(server_url, token=token, timeout=timeout)\n        self._owns_http = http_client is None\n        self._http = http_client or httpx.AsyncClient(base_url=self.server_url, timeout=timeout)\n\n    async def __aenter__(self) -> AsyncMender:\n        return self\n\n    async def __aexit__(\n        self,\n        exc_type: type[BaseException] | None,\n        exc: BaseException | None,\n        tb: TracebackType | None,\n    ) -> None:\n        await self.aclose()\n\n    async def aclose(self) -> None:\n        if self._owns_http:\n            await self._http.aclose()\n\n    async def _send_raw(self, call: _Call[Any]) -> httpx.Response:\n        response = await self._http.send(self._request(call))\n        self._check(response)\n        return response\n\n    async def _send(self, call: _Call[T]) -> T:\n        return call.parse(await self._send_raw(call))\n\n    async def _paginate(\n        self, build: Callable[[int], _Call[list[T]]], per_page: int\n    ) -> AsyncIterator[T]:\n        page = 1\n        while True:\n            call = build(page)\n            response = await self._send_raw(call)\n            items = call.parse(response)\n            for item in items:\n                yield item\n            if not items or not _has_next_page(response, len(items), per_page):\n                return\n            page += 1\n\n    # -- auth ---------------------------------------------------------------\n    async def login(self, username: str, password: str) -> str:\n        self.token = await self._send(_Endpoints.login(username, password))\n        return self.token\n\n    async def logout(self) -> None:\n        await self._send(_Endpoints.logout())\n        self.token = None\n\n    # -- device auth ----------------------------------------------------------\n    async def devices(\n        self,\n        *,\n        status: DeviceStatus | str | None = None,\n        page: int = 1,\n        per_page: int = DEFAULT_PER_PAGE,\n    ) -> list[Device]:\n        return await self._send(_Endpoints.devices(status=status, page=page, per_page=per_page))\n\n    def iter_devices(\n        self, *, status: DeviceStatus | str | None = None, per_page: int = 100\n    ) -> AsyncIterator[Device]:\n        return self._paginate(\n            lambda p: _Endpoints.devices(status=status, page=p, per_page=per_page), per_page\n        )\n\n    async def device(self, device_id: str) -> Device:\n        return await self._send(_Endpoints.device(device_id))\n\n    async def count_devices(self, *, status: DeviceStatus | str | None = None) -> int:\n        return await self._send(_Endpoints.count_devices(status))\n\n    async def set_auth_status(\n        self, device_id: str, auth_set_id: str, status: DeviceStatus | str\n    ) -> None:\n        await self._send(_Endpoints.set_auth_status(device_id, auth_set_id, status))\n\n    async def accept(self, device_id: str, auth_set_id: str) -> None:\n        await self.set_auth_status(device_id, auth_set_id, DeviceStatus.ACCEPTED)\n\n    async def reject(self, device_id: str, auth_set_id: str) -> None:\n        await self.set_auth_status(device_id, auth_set_id, DeviceStatus.REJECTED)\n\n    async def decommission(self, device_id: str) -> None:\n        await self._send(_Endpoints.decommission(device_id))\n\n    # -- inventory --------------------------------------------------------------\n    async def inventory(\n        self, *, page: int = 1, per_page: int = DEFAULT_PER_PAGE\n    ) -> list[InventoryDevice]:\n        return await self._send(_Endpoints.inventory(page=page, per_page=per_page))\n\n    def iter_inventory(self, *, per_page: int = 100) -> AsyncIterator[InventoryDevice]:\n        return self._paginate(lambda p: _Endpoints.inventory(page=p, per_page=per_page), per_page)\n\n    async def inventory_device(self, device_id: str) -> InventoryDevice:\n        return await self._send(_Endpoints.inventory_device(device_id))\n\n    # -- deployments ------------------------------------------------------------\n    async def deployments(\n        self, *, status: str | None = None, page: int = 1, per_page: int = DEFAULT_PER_PAGE\n    ) -> list[Deployment]:\n        return await self._send(\n            _Endpoints.deployments(status=status, page=page, per_page=per_page)\n        )\n\n    def iter_deployments(\n        self, *, status: str | None = None, per_page: int = 100\n    ) -> AsyncIterator[Deployment]:\n        return self._paginate(\n            lambda p: _Endpoints.deployments(status=status, page=p, per_page=per_page), per_page\n        )\n\n    async def deployment(self, deployment_id: str) -> Deployment:\n        return await self._send(_Endpoints.deployment(deployment_id))\n\n    async def create_deployment(self, deployment: NewDeployment) -> str:\n        return await self._send(_Endpoints.create_deployment(deployment))\n\n    async def abort_deployment(self, deployment_id: str) -> None:\n        await self._send(_Endpoints.abort_deployment(deployment_id))\n\n    async def artifacts(self) -> list[Artifact]:\n        return await self._send(_Endpoints.artifacts())\n"
+    },
+    "src/mender/errors.py": {
+      "path": "src/mender/errors.py",
+      "lines": {
+        "total": 27,
+        "covered": 27,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 2,
+        "covered": 2,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 4,
+        "covered": 3,
+        "skipped": 1,
+        "pct": 75
+      },
+      "lineDetails": {
+        "3": {
+          "hits": 1
+        },
+        "5": {
+          "hits": 1
+        },
+        "8": {
+          "hits": 1
+        },
+        "12": {
+          "hits": 1
+        },
+        "16": {
+          "hits": 1
+        },
+        "26": {
+          "hits": 1
+        },
+        "34": {
+          "hits": 1
+        },
+        "35": {
+          "hits": 1
+        },
+        "36": {
+          "hits": 1
+        },
+        "37": {
+          "hits": 1
+        },
+        "38": {
+          "hits": 1
+        },
+        "39": {
+          "hits": 1
+        },
+        "41": {
+          "hits": 1
+        },
+        "42": {
+          "hits": 1
+        },
+        "43": {
+          "hits": 1
+        },
+        "44": {
+          "hits": 1
+        },
+        "45": {
+          "hits": 1
+        },
+        "46": {
+          "hits": 1
+        },
+        "47": {
+          "hits": 1
+        },
+        "48": {
+          "hits": 1
+        },
+        "49": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "50": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 1
+          }
+        },
+        "51": {
+          "hits": 1
+        },
+        "52": {
+          "hits": 1
+        },
+        "53": {
+          "hits": 1
+        },
+        "54": {
+          "hits": 1
+        },
+        "57": {
+          "hits": 1
+        }
+      },
+      "functionDetails": [
+        {
+          "name": "39,MenderAPIError.__init__",
+          "line": 34,
+          "hits": 0
+        },
+        {
+          "name": "MenderAPIError.__init__",
+          "line": 0,
+          "hits": 1
+        },
+        {
+          "name": "54,MenderAPIError.from_response",
+          "line": 43,
+          "hits": 0
+        },
+        {
+          "name": "MenderAPIError.from_response",
+          "line": 0,
+          "hits": 1
+        }
+      ],
+      "sourceCode": "\"\"\"Exceptions raised by the Mender SDK.\"\"\"\n\nfrom __future__ import annotations\n\nimport httpx\n\n\nclass MenderError(Exception):\n    \"\"\"Base class for every error raised by this SDK.\"\"\"\n\n\nclass NotAuthenticatedError(MenderError):\n    \"\"\"Raised when an authenticated endpoint is called without a token.\"\"\"\n\n\nclass MenderAPIError(MenderError):\n    \"\"\"The Mender server answered with a non-2xx status code.\n\n    Attributes:\n        status_code: HTTP status code returned by the server.\n        message: The ``error`` field of the Mender error body, or the raw text.\n        request_id: The ``request_id`` Mender attaches to errors, when present.\n        response: The underlying :class:`httpx.Response`.\n    \"\"\"\n\n    def __init__(\n        self,\n        status_code: int,\n        message: str,\n        *,\n        request_id: str | None = None,\n        response: httpx.Response | None = None,\n    ) -> None:\n        self.status_code = status_code\n        self.message = message\n        self.request_id = request_id\n        self.response = response\n        suffix = f\" (request_id={request_id})\" if request_id else \"\"\n        super().__init__(f\"HTTP {status_code}: {message}{suffix}\")\n\n    @classmethod\n    def from_response(cls, response: httpx.Response) -> MenderAPIError:\n        message = response.text or response.reason_phrase\n        request_id: str | None = response.headers.get(\"X-Men-Requestid\")\n        try:\n            body = response.json()\n        except ValueError:\n            body = None\n        if isinstance(body, dict):\n            if body.get(\"error\"):\n                message = str(body[\"error\"])\n            request_id = body.get(\"request_id\") or request_id\n        error_cls = AuthenticationError if response.status_code == 401 else cls\n        return error_cls(response.status_code, message, request_id=request_id, response=response)\n\n\nclass AuthenticationError(MenderAPIError):\n    \"\"\"HTTP 401: bad credentials or an expired/invalid token.\"\"\"\n"
+    },
+    "src/mender/models.py": {
+      "path": "src/mender/models.py",
+      "lines": {
+        "total": 70,
+        "covered": 70,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 1,
+        "covered": 1,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 4,
+        "covered": 4,
+        "skipped": 0,
+        "pct": 100
+      },
+      "lineDetails": {
+        "7": {
+          "hits": 1
+        },
+        "9": {
+          "hits": 1
+        },
+        "10": {
+          "hits": 1
+        },
+        "11": {
+          "hits": 1
+        },
+        "13": {
+          "hits": 1
+        },
+        "16": {
+          "hits": 1
+        },
+        "17": {
+          "hits": 1
+        },
+        "20": {
+          "hits": 1
+        },
+        "23": {
+          "hits": 1
+        },
+        "24": {
+          "hits": 1
+        },
+        "25": {
+          "hits": 1
+        },
+        "26": {
+          "hits": 1
+        },
+        "27": {
+          "hits": 1
+        },
+        "30": {
+          "hits": 1
+        },
+        "33": {
+          "hits": 1
+        },
+        "34": {
+          "hits": 1
+        },
+        "35": {
+          "hits": 1
+        },
+        "36": {
+          "hits": 1
+        },
+        "37": {
+          "hits": 1
+        },
+        "40": {
+          "hits": 1
+        },
+        "43": {
+          "hits": 1
+        },
+        "44": {
+          "hits": 1
+        },
+        "45": {
+          "hits": 1
+        },
+        "46": {
+          "hits": 1
+        },
+        "47": {
+          "hits": 1
+        },
+        "48": {
+          "hits": 1
+        },
+        "49": {
+          "hits": 1
+        },
+        "52": {
+          "hits": 1
+        },
+        "55": {
+          "hits": 1
+        },
+        "56": {
+          "hits": 1
+        },
+        "57": {
+          "hits": 1
+        },
+        "58": {
+          "hits": 1
+        },
+        "61": {
+          "hits": 1
+        },
+        "64": {
+          "hits": 1
+        },
+        "65": {
+          "hits": 1
+        },
+        "66": {
+          "hits": 1
+        },
+        "68": {
+          "hits": 1
+        },
+        "70": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "71": {
+          "hits": 1,
+          "branches": {
+            "total": 2,
+            "taken": 2
+          }
+        },
+        "72": {
+          "hits": 1
+        },
+        "73": {
+          "hits": 1
+        },
+        "76": {
+          "hits": 1
+        },
+        "79": {
+          "hits": 1
+        },
+        "80": {
+          "hits": 1
+        },
+        "81": {
+          "hits": 1
+        },
+        "82": {
+          "hits": 1
+        },
+        "83": {
+          "hits": 1
+        },
+        "84": {
+          "hits": 1
+        },
+        "85": {
+          "hits": 1
+        },
+        "86": {
+          "hits": 1
+        },
+        "87": {
+          "hits": 1
+        },
+        "90": {
+          "hits": 1
+        },
+        "91": {
+          "hits": 1
+        },
+        "92": {
+          "hits": 1
+        },
+        "95": {
+          "hits": 1
+        },
+        "98": {
+          "hits": 1
+        },
+        "99": {
+          "hits": 1
+        },
+        "100": {
+          "hits": 1
+        },
+        "101": {
+          "hits": 1
+        },
+        "102": {
+          "hits": 1
+        },
+        "103": {
+          "hits": 1
+        },
+        "104": {
+          "hits": 1
+        },
+        "105": {
+          "hits": 1
+        },
+        "108": {
+          "hits": 1
+        },
+        "111": {
+          "hits": 1
+        },
+        "112": {
+          "hits": 1
+        },
+        "113": {
+          "hits": 1
+        },
+        "114": {
+          "hits": 1
+        },
+        "115": {
+          "hits": 1
+        },
+        "116": {
+          "hits": 1
+        }
+      },
+      "functionDetails": [
+        {
+          "name": "73,InventoryDevice.attribute",
+          "line": 69,
+          "hits": 0
+        },
+        {
+          "name": "InventoryDevice.attribute",
+          "line": 0,
+          "hits": 1
+        }
+      ],
+      "sourceCode": "\"\"\"Pydantic models for Mender Management API resources.\n\nModels are deliberately tolerant (``extra=\"allow\"``): the Mender API adds fields\nover time and an SDK should not break when the server returns more than it knows.\n\"\"\"\n\nfrom __future__ import annotations\n\nfrom datetime import datetime\nfrom enum import Enum\nfrom typing import Any\n\nfrom pydantic import BaseModel, ConfigDict, Field\n\n\nclass _Model(BaseModel):\n    model_config = ConfigDict(extra=\"allow\", populate_by_name=True)\n\n\nclass DeviceStatus(str, Enum):\n    \"\"\"Authentication status of a device (device-auth service).\"\"\"\n\n    PENDING = \"pending\"\n    ACCEPTED = \"accepted\"\n    REJECTED = \"rejected\"\n    PREAUTHORIZED = \"preauthorized\"\n    NOAUTH = \"noauth\"\n\n\nclass AuthSet(_Model):\n    \"\"\"A device's identity + public key pair awaiting or holding authorization.\"\"\"\n\n    id: str\n    pubkey: str | None = None\n    identity_data: dict[str, Any] = Field(default_factory=dict)\n    status: DeviceStatus | str | None = None\n    ts: datetime | None = None\n\n\nclass Device(_Model):\n    \"\"\"A device as seen by the device-auth service.\"\"\"\n\n    id: str\n    identity_data: dict[str, Any] = Field(default_factory=dict)\n    status: DeviceStatus | str | None = None\n    created_ts: datetime | None = None\n    updated_ts: datetime | None = None\n    auth_sets: list[AuthSet] = Field(default_factory=list)\n    decommissioning: bool = False\n\n\nclass Attribute(_Model):\n    \"\"\"A single inventory attribute reported by (or set on) a device.\"\"\"\n\n    name: str\n    value: Any = None\n    scope: str | None = None\n    description: str | None = None\n\n\nclass InventoryDevice(_Model):\n    \"\"\"A device as seen by the inventory service.\"\"\"\n\n    id: str\n    attributes: list[Attribute] = Field(default_factory=list)\n    updated_ts: datetime | None = None\n\n    def attribute(self, name: str, scope: str | None = None) -> Any:\n        \"\"\"Return the value of attribute ``name`` (optionally within ``scope``), or ``None``.\"\"\"\n        for attr in self.attributes:\n            if attr.name == name and (scope is None or attr.scope == scope):\n                return attr.value\n        return None\n\n\nclass Deployment(_Model):\n    \"\"\"A deployment of an artifact to a set of devices.\"\"\"\n\n    id: str\n    name: str\n    artifact_name: str\n    status: str | None = None\n    created: datetime | None = None\n    finished: datetime | None = None\n    device_count: int | None = None\n    artifacts: list[str] = Field(default_factory=list)\n    type: str | None = None\n\n\nclass ArtifactInfo(_Model):\n    format: str | None = None\n    version: int | None = None\n\n\nclass Artifact(_Model):\n    \"\"\"An uploaded Mender Artifact.\"\"\"\n\n    id: str\n    name: str\n    description: str | None = None\n    device_types_compatible: list[str] = Field(default_factory=list)\n    info: ArtifactInfo | None = None\n    signed: bool | None = None\n    size: int | None = None\n    modified: datetime | None = None\n\n\nclass NewDeployment(_Model):\n    \"\"\"Request body for creating a deployment.\"\"\"\n\n    name: str\n    artifact_name: str\n    devices: list[str] | None = None\n    all_devices: bool | None = None\n    group: str | None = None\n    retries: int | None = None\n"
+    }
+  },
+  "folderChildren": {
+    "": {
+      "subfolders": [
+        "src"
+      ],
+      "files": []
+    },
+    "src": {
+      "subfolders": [
+        "src/mender"
+      ],
+      "files": []
+    },
+    "src/mender": {
+      "subfolders": [],
+      "files": [
+        "src/mender/__init__.py",
+        "src/mender/cli.py",
+        "src/mender/client.py",
+        "src/mender/errors.py",
+        "src/mender/models.py"
+      ]
+    }
+  },
+  "commits": [
+    {
+      "commit": {
+        "sha": "8718b68dbd1886b5af7169e0d0251be73d5ca404",
+        "shortSha": "8718b68",
+        "message": "feat: modernize mender-sdk with uv, httpx, pydantic v2, tests, devcontainer, docker-wrapper, and docs",
+        "author": "Yongjhih Chen",
+        "date": "2026-12-06T10:20:36.000Z",
+        "branch": "master"
+      },
+      "summary": {
+        "lines": {
+          "total": 450,
+          "covered": 450,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 86,
+          "covered": 86,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 54,
+          "covered": 52,
+          "skipped": 2,
+          "pct": 96.3
+        }
+      },
+      "folderSummaries": {
+        "": {
+          "lines": {
+            "total": 450,
+            "covered": 450,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 86,
+            "covered": 86,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 54,
+            "covered": 52,
+            "skipped": 2,
+            "pct": 96.3
+          }
+        },
+        "src": {
+          "lines": {
+            "total": 450,
+            "covered": 450,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 86,
+            "covered": 86,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 54,
+            "covered": 52,
+            "skipped": 2,
+            "pct": 96.3
+          }
+        },
+        "src/mender": {
+          "lines": {
+            "total": 450,
+            "covered": 450,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 86,
+            "covered": 86,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 54,
+            "covered": 52,
+            "skipped": 2,
+            "pct": 96.3
+          }
+        }
+      },
+      "fileSummaries": {
+        "src/mender/__init__.py": {
+          "lines": {
+            "total": 8,
+            "covered": 8,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 0,
+            "covered": 0,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "src/mender/cli.py": {
+          "lines": {
+            "total": 73,
+            "covered": 73,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 3,
+            "covered": 3,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 20,
+            "covered": 19,
+            "skipped": 1,
+            "pct": 95
+          }
+        },
+        "src/mender/client.py": {
+          "lines": {
+            "total": 272,
+            "covered": 272,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 80,
+            "covered": 80,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 26,
+            "covered": 26,
+            "skipped": 0,
+            "pct": 100
+          }
+        },
+        "src/mender/errors.py": {
+          "lines": {
+            "total": 27,
+            "covered": 27,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 2,
+            "covered": 2,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 4,
+            "covered": 3,
+            "skipped": 1,
+            "pct": 75
+          }
+        },
+        "src/mender/models.py": {
+          "lines": {
+            "total": 70,
+            "covered": 70,
+            "skipped": 0,
+            "pct": 100
+          },
+          "functions": {
+            "total": 1,
+            "covered": 1,
+            "skipped": 0,
+            "pct": 100
+          },
+          "branches": {
+            "total": 4,
+            "covered": 4,
+            "skipped": 0,
+            "pct": 100
+          }
+        }
+      },
+      "artifacts": {
+        "lcov": "objects/87/18b68dbd1886b5af7169e0d0251be73d5ca404.lcov",
+        "sources": [
+          {
+            "format": "lcov",
+            "path": "objects/87/18b68dbd1886b5af7169e0d0251be73d5ca404.lcov.info"
+          }
+        ]
+      }
+    }
+  ],
+  "refs": {
+    "branches": {
+      "master": "8718b68dbd1886b5af7169e0d0251be73d5ca404"
+    },
+    "tags": {}
+  },
+  "trends": {
+    "overall": [
+      {
+        "sha": "8718b68dbd1886b5af7169e0d0251be73d5ca404",
+        "shortSha": "8718b68",
+        "date": "2026-12-06T10:20:36.000Z",
+        "message": "feat: modernize mender-sdk with uv, httpx, pydantic v2, tests, devcontainer, docker-wrapper, and docs",
+        "author": "Yongjhih Chen",
+        "branch": "master",
+        "linesPct": 100,
+        "functionsPct": 100,
+        "branchesPct": 96.3,
+        "linesCovered": 450,
+        "linesTotal": 450
+      }
+    ],
+    "folders": {
+      "": [
+        {
+          "sha": "8718b68dbd1886b5af7169e0d0251be73d5ca404",
+          "shortSha": "8718b68",
+          "date": "2026-12-06T10:20:36.000Z",
+          "message": "feat: modernize mender-sdk with uv, httpx, pydantic v2, tests, devcontainer, docker-wrapper, and docs",
+          "author": "Yongjhih Chen",
+          "branch": "master",
+          "linesPct": 100,
+          "functionsPct": 100,
+          "branchesPct": 96.3,
+          "linesCovered": 450,
+          "linesTotal": 450
+        }
+      ],
+      "src": [
+        {
+          "sha": "8718b68dbd1886b5af7169e0d0251be73d5ca404",
+          "shortSha": "8718b68",
+          "date": "2026-12-06T10:20:36.000Z",
+          "message": "feat: modernize mender-sdk with uv, httpx, pydantic v2, tests, devcontainer, docker-wrapper, and docs",
+          "author": "Yongjhih Chen",
+          "branch": "master",
+          "linesPct": 100,
+          "functionsPct": 100,
+          "branchesPct": 96.3,
+          "linesCovered": 450,
+          "linesTotal": 450
+        }
+      ],
+      "src/mender": [
+        {
+          "sha": "8718b68dbd1886b5af7169e0d0251be73d5ca404",
+          "shortSha": "8718b68",
+          "date": "2026-12-06T10:20:36.000Z",
+          "message": "feat: modernize mender-sdk with uv, httpx, pydantic v2, tests, devcontainer, docker-wrapper, and docs",
+          "author": "Yongjhih Chen",
+          "branch": "master",
+          "linesPct": 100,
+          "functionsPct": 100,
+          "branchesPct": 96.3,
+          "linesCovered": 450,
+          "linesTotal": 450
+        }
+      ]
+    },
+    "files": {
+      "src/mender/__init__.py": [
+        {
+          "sha": "8718b68dbd1886b5af7169e0d0251be73d5ca404",
+          "shortSha": "8718b68",
+          "date": "2026-12-06T10:20:36.000Z",
+          "message": "feat: modernize mender-sdk with uv, httpx, pydantic v2, tests, devcontainer, docker-wrapper, and docs",
+          "author": "Yongjhih Chen",
+          "branch": "master",
+          "linesPct": 100,
+          "functionsPct": 100,
+          "branchesPct": 100,
+          "linesCovered": 8,
+          "linesTotal": 8
+        }
+      ],
+      "src/mender/cli.py": [
+        {
+          "sha": "8718b68dbd1886b5af7169e0d0251be73d5ca404",
+          "shortSha": "8718b68",
+          "date": "2026-12-06T10:20:36.000Z",
+          "message": "feat: modernize mender-sdk with uv, httpx, pydantic v2, tests, devcontainer, docker-wrapper, and docs",
+          "author": "Yongjhih Chen",
+          "branch": "master",
+          "linesPct": 100,
+          "functionsPct": 100,
+          "branchesPct": 95,
+          "linesCovered": 73,
+          "linesTotal": 73
+        }
+      ],
+      "src/mender/client.py": [
+        {
+          "sha": "8718b68dbd1886b5af7169e0d0251be73d5ca404",
+          "shortSha": "8718b68",
+          "date": "2026-12-06T10:20:36.000Z",
+          "message": "feat: modernize mender-sdk with uv, httpx, pydantic v2, tests, devcontainer, docker-wrapper, and docs",
+          "author": "Yongjhih Chen",
+          "branch": "master",
+          "linesPct": 100,
+          "functionsPct": 100,
+          "branchesPct": 100,
+          "linesCovered": 272,
+          "linesTotal": 272
+        }
+      ],
+      "src/mender/errors.py": [
+        {
+          "sha": "8718b68dbd1886b5af7169e0d0251be73d5ca404",
+          "shortSha": "8718b68",
+          "date": "2026-12-06T10:20:36.000Z",
+          "message": "feat: modernize mender-sdk with uv, httpx, pydantic v2, tests, devcontainer, docker-wrapper, and docs",
+          "author": "Yongjhih Chen",
+          "branch": "master",
+          "linesPct": 100,
+          "functionsPct": 100,
+          "branchesPct": 75,
+          "linesCovered": 27,
+          "linesTotal": 27
+        }
+      ],
+      "src/mender/models.py": [
+        {
+          "sha": "8718b68dbd1886b5af7169e0d0251be73d5ca404",
+          "shortSha": "8718b68",
+          "date": "2026-12-06T10:20:36.000Z",
+          "message": "feat: modernize mender-sdk with uv, httpx, pydantic v2, tests, devcontainer, docker-wrapper, and docs",
+          "author": "Yongjhih Chen",
+          "branch": "master",
+          "linesPct": 100,
+          "functionsPct": 100,
+          "branchesPct": 100,
+          "linesCovered": 70,
+          "linesTotal": 70
+        }
+      ]
+    }
+  }
+}

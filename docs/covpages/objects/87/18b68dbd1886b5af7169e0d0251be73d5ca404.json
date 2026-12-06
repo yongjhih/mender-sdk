@@ -1,0 +1,203 @@
+{
+  "commit": {
+    "sha": "8718b68dbd1886b5af7169e0d0251be73d5ca404",
+    "shortSha": "8718b68",
+    "message": "feat: modernize mender-sdk with uv, httpx, pydantic v2, tests, devcontainer, docker-wrapper, and docs",
+    "author": "Yongjhih Chen",
+    "date": "2026-12-06T10:20:36.000Z",
+    "branch": "master"
+  },
+  "summary": {
+    "lines": {
+      "total": 450,
+      "covered": 450,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 86,
+      "covered": 86,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 54,
+      "covered": 52,
+      "skipped": 2,
+      "pct": 96.3
+    }
+  },
+  "folderSummaries": {
+    "": {
+      "lines": {
+        "total": 450,
+        "covered": 450,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 86,
+        "covered": 86,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 54,
+        "covered": 52,
+        "skipped": 2,
+        "pct": 96.3
+      }
+    },
+    "src": {
+      "lines": {
+        "total": 450,
+        "covered": 450,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 86,
+        "covered": 86,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 54,
+        "covered": 52,
+        "skipped": 2,
+        "pct": 96.3
+      }
+    },
+    "src/mender": {
+      "lines": {
+        "total": 450,
+        "covered": 450,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 86,
+        "covered": 86,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 54,
+        "covered": 52,
+        "skipped": 2,
+        "pct": 96.3
+      }
+    }
+  },
+  "fileSummaries": {
+    "src/mender/__init__.py": {
+      "lines": {
+        "total": 8,
+        "covered": 8,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      }
+    },
+    "src/mender/cli.py": {
+      "lines": {
+        "total": 73,
+        "covered": 73,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 3,
+        "covered": 3,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 20,
+        "covered": 19,
+        "skipped": 1,
+        "pct": 95
+      }
+    },
+    "src/mender/client.py": {
+      "lines": {
+        "total": 272,
+        "covered": 272,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 80,
+        "covered": 80,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 26,
+        "covered": 26,
+        "skipped": 0,
+        "pct": 100
+      }
+    },
+    "src/mender/errors.py": {
+      "lines": {
+        "total": 27,
+        "covered": 27,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 2,
+        "covered": 2,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 4,
+        "covered": 3,
+        "skipped": 1,
+        "pct": 75
+      }
+    },
+    "src/mender/models.py": {
+      "lines": {
+        "total": 70,
+        "covered": 70,
+        "skipped": 0,
+        "pct": 100
+      },
+      "functions": {
+        "total": 1,
+        "covered": 1,
+        "skipped": 0,
+        "pct": 100
+      },
+      "branches": {
+        "total": 4,
+        "covered": 4,
+        "skipped": 0,
+        "pct": 100
+      }
+    }
+  },
+  "artifacts": {
+    "lcov": "objects/87/18b68dbd1886b5af7169e0d0251be73d5ca404.lcov",
+    "sources": [
+      {
+        "format": "lcov",
+        "path": "objects/87/18b68dbd1886b5af7169e0d0251be73d5ca404.lcov.info"
+      }
+    ]
+  }
+}
