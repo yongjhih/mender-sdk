@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>mender-sdk — Typed Python SDK for the Mender Management API</title>
+  <meta name="description" content="Typed synchronous and asynchronous Python SDK and CLI for the Mender Management API, built on httpx and Pydantic v2, managed with uv." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script>
+    (function () {
+      const saved = localStorage.getItem('mender-sdk-theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to documentation</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <button class="icon-btn mobile-menu-btn" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+        <a class="brand" href="#overview">
+          <svg class="brand-mark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z" />
+            <path d="M12 12 4 7.5" />
+            <path d="M12 12l8-4.5" />
+            <path d="M12 12v9" />
+          </svg>
+          <span class="brand-name">mender-sdk</span>
+          <span class="version-pill">v0.1.0</span>
+        </a>
+      </div>
+
+      <div class="topbar-actions">
+        <label class="search-wrap" aria-label="Filter API reference">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.2" y2="16.2" />
+          </svg>
+          <input id="api-filter" type="search" placeholder="Filter endpoints…" autocomplete="off" />
+          <kbd class="kbd">/</kbd>
+        </label>
+
+        <a class="nav-link" href="./covpages/">
+          Coverage
+          <img class="cov-badge" src="./covpages/badge.svg" alt="Test coverage badge" height="18" />
+        </a>
+
+        <a class="nav-link" href="https://github.com/yongjhih/mender-sdk" target="_blank" rel="noopener noreferrer">
+          GitHub
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7" />
+            <path d="M7 7h10v10" />
+          </svg>
+        </a>
+
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle color theme">
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" /><path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" /><path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Documentation sections">
+      <nav class="toc">
+        <div class="toc-group">
+          <p class="toc-heading">Getting Started</p>
+          <a href="#overview" class="toc-link is-active">Overview</a>
+          <a href="#installation" class="toc-link">Installation</a>
+          <a href="#quickstart" class="toc-link">Quick Start</a>
+          <a href="#configuration" class="toc-link">Configuration</a>
+        </div>
+
+        <div class="toc-group">
+          <p class="toc-heading">Reference</p>
+          <a href="#api-reference" class="toc-link">Client API</a>
+          <a href="#models" class="toc-link">Models</a>
+          <a href="#errors" class="toc-link">Error Handling</a>
+          <a href="#cli" class="toc-link">CLI &amp; Docker Wrapper</a>
+        </div>
+
+        <div class="toc-group">
+          <p class="toc-heading">Workflow</p>
+          <a href="#devcontainer" class="toc-link">Dev Container</a>
+          <a href="#coverage" class="toc-link">Testing &amp; Coverage</a>
+        </div>
+      </nav>
+    </aside>
+
+    <main class="content" id="content">
+      <section id="overview" class="doc-section hero-section">
+        <h1>Typed Python SDK for the Mender Management API</h1>
+        <p class="lead">
+          <code>mender-sdk</code> provides a strictly typed synchronous (<code>Mender</code>) and asynchronous (<code>AsyncMender</code>) client plus a CLI for managing devices, inventory, deployments, and artifacts on Hosted or Self-Hosted Mender servers.
+        </p>
+
+        <dl class="spec-strip">
+          <div>
+            <dt>Runtime</dt>
+            <dd>Python 3.10+</dd>
+          </div>
+          <div>
+            <dt>Transport</dt>
+            <dd>httpx (sync &amp; async)</dd>
+          </div>
+          <div>
+            <dt>Validation</dt>
+            <dd>Pydantic v2</dd>
+          </div>
+          <div>
+            <dt>Toolchain</dt>
+            <dd>uv, Ruff, Mypy</dd>
+          </div>
+        </dl>
+
+        <div class="action-row">
+          <a class="btn btn-primary" href="#quickstart">Read Quick Start</a>
+          <a class="btn btn-secondary" href="./covpages/">Inspect Coverage Report</a>
+        </div>
+      </section>
+
+      <section id="installation" class="doc-section">
+        <h2>Installation</h2>
+        <p>
+          Install directly from GitHub with <code>uv</code> (recommended) or <code>pip</code>. The package ships with a PEP 561 <code>py.typed</code> marker and depends only on <code>httpx</code> and <code>pydantic</code>.
+        </p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>Shell</span>
+            <button class="copy-btn" type="button" data-copy="uv add git+https://github.com/yongjhih/mender-sdk.git">Copy</button>
+          </div>
+          <pre><code>uv add git+https://github.com/yongjhih/mender-sdk.git
+
+# Or with pip
+pip install git+https://github.com/yongjhih/mender-sdk.git</code></pre>
+        </div>
+      </section>
+
+      <section id="quickstart" class="doc-section">
+        <h2>Quick Start</h2>
+        <p>
+          Both clients share the exact same endpoint builders, pagination logic, and Pydantic models. Choose synchronous or asynchronous execution depending on your application.
+        </p>
+
+        <div class="tabs" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="Usage examples">
+            <button class="tab-trigger is-active" role="tab" aria-selected="true" aria-controls="panel-sync" id="tab-sync" type="button">Sync</button>
+            <button class="tab-trigger" role="tab" aria-selected="false" aria-controls="panel-async" id="tab-async" type="button">Async</button>
+            <button class="tab-trigger" role="tab" aria-selected="false" aria-controls="panel-cli" id="tab-cli" type="button">CLI</button>
+            <button class="tab-trigger" role="tab" aria-selected="false" aria-controls="panel-docker" id="tab-docker" type="button">Docker Wrapper</button>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-sync" aria-labelledby="tab-sync">
+            <div class="code-block">
+              <div class="code-header">
+                <span>sync_example.py</span>
+                <button class="copy-btn" type="button" data-copy-target="code-sync">Copy</button>
+              </div>
+              <pre><code id="code-sync">from mender import DeviceStatus, Mender, NewDeployment
+
+with Mender("https://hosted.mender.io") as client:
+    client.login("me@example.com", "secret")
+
+    # Transparently follow Link headers across all pages
+    for device in client.iter_devices(status=DeviceStatus.ACCEPTED):
+        print(device.id, device.identity_data)
+
+    deployment_id = client.create_deployment(
+        NewDeployment(
+            name="release-2026.12",
+            artifact_name="app-v2.1.0",
+            all_devices=True,
+        )
+    )
+    print("Created deployment:", deployment_id)</code></pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-async" aria-labelledby="tab-async" hidden>
+            <div class="code-block">
+              <div class="code-header">
+                <span>async_example.py</span>
+                <button class="copy-btn" type="button" data-copy-target="code-async">Copy</button>
+              </div>
+              <pre><code id="code-async">import asyncio
+from mender import AsyncMender
+
+async def main() -> None:
+    async with AsyncMender(token="your-jwt-or-pat") as client:
+        total = await client.count_devices(status="accepted")
+        print(f"Accepted devices: {total}")
+
+        async for inv in client.iter_inventory():
+            print(inv.id, inv.attribute("artifact_name"))
+
+asyncio.run(main())</code></pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-cli" aria-labelledby="tab-cli" hidden>
+            <div class="code-block">
+              <div class="code-header">
+                <span>Terminal</span>
+                <button class="copy-btn" type="button" data-copy-target="code-cli">Copy</button>
+              </div>
+              <pre><code id="code-cli"># Authenticate and capture JWT (prompts securely when -p is omitted)
+export MENDER_TOKEN="$(uv run mender-sdk login -u me@example.com)"
+
+# List accepted devices as JSON
+uv run mender-sdk devices --status accepted --all
+
+# Count fleet size and inspect uploaded artifacts
+uv run mender-sdk count
+uv run mender-sdk artifacts</code></pre>
+            </div>
+          </div>
+
+          <div class="tab-panel" role="tabpanel" id="panel-docker" aria-labelledby="tab-docker" hidden>
+            <div class="code-block">
+              <div class="code-header">
+                <span>Terminal (Docker / Podman)</span>
+                <button class="copy-btn" type="button" data-copy-target="code-docker">Copy</button>
+              </div>
+              <pre><code id="code-docker"># Build local container image once
+./bin/mender-sdk-docker build
+
+# Run without Python or uv installed on the host
+MENDER_TOKEN="$MENDER_TOKEN" ./bin/mender-sdk-docker devices --all
+MENDER_SERVER_URL="https://mender.internal" ./bin/mender-sdk-docker count</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="configuration" class="doc-section">
+        <h2>Configuration</h2>
+        <p>
+          Constructor arguments take precedence over environment variables. Passing a pre-configured <code>httpx.Client</code> or <code>httpx.AsyncClient</code> lets you plug in custom CA bundles, proxies, retries, or mock transports without the SDK closing your client on exit.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter / Variable</th>
+                <th>Default</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>server_url</code> / <code>MENDER_SERVER_URL</code></td>
+                <td><code>https://hosted.mender.io</code></td>
+                <td>Base URL of the Mender server (trailing slash trimmed automatically).</td>
+              </tr>
+              <tr>
+                <td><code>token</code> / <code>MENDER_TOKEN</code></td>
+                <td><code>None</code></td>
+                <td>Bearer JWT or Personal Access Token for authenticated endpoints.</td>
+              </tr>
+              <tr>
+                <td><code>timeout</code></td>
+                <td><code>30.0</code></td>
+                <td>Default request timeout in seconds when the SDK owns the HTTP client.</td>
+              </tr>
+              <tr>
+                <td><code>http_client</code></td>
+                <td><code>None</code></td>
+                <td>Optional external <code>httpx.Client</code> or <code>httpx.AsyncClient</code> instance.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="api-reference" class="doc-section">
+        <div class="section-head">
+          <h2>Client API</h2>
+          <p class="filter-status" id="filter-status" aria-live="polite">Showing all 16 methods</p>
+        </div>
+        <p>
+          Every method below exists on both <code>Mender</code> and <code>AsyncMender</code> (awaited on <code>AsyncMender</code>; <code>iter_*</code> methods return an <code>AsyncIterator</code>).
+        </p>
+
+        <div class="table-wrap">
+          <table id="api-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Endpoint</th>
+                <th>Returns</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-search="login auth useradm jwt basic">
+                <td><code>login(username, password)</code></td>
+                <td><span class="verb verb-post">POST</span> <code>/api/management/v1/useradm/auth/login</code></td>
+                <td><code>str</code> (JWT)</td>
+              </tr>
+              <tr data-search="logout auth useradm revoke">
+                <td><code>logout()</code></td>
+                <td><span class="verb verb-post">POST</span> <code>/api/management/v1/useradm/auth/logout</code></td>
+                <td><code>None</code></td>
+              </tr>
+              <tr data-search="devices devauth list page status">
+                <td><code>devices(status=None, page=1, per_page=20)</code></td>
+                <td><span class="verb verb-get">GET</span> <code>/api/management/v2/devauth/devices</code></td>
+                <td><code>list[Device]</code></td>
+              </tr>
+              <tr data-search="iter_devices devauth paginate stream">
+                <td><code>iter_devices(status=None, per_page=100)</code></td>
+                <td><span class="verb verb-get">GET</span> <code>/api/management/v2/devauth/devices</code></td>
+                <td><code>Iterator[Device]</code></td>
+              </tr>
+              <tr data-search="device devauth get single id">
+                <td><code>device(device_id)</code></td>
+                <td><span class="verb verb-get">GET</span> <code>/api/management/v2/devauth/devices/{id}</code></td>
+                <td><code>Device</code></td>
+              </tr>
+              <tr data-search="count_devices devauth count total">
+                <td><code>count_devices(status=None)</code></td>
+                <td><span class="verb verb-get">GET</span> <code>/api/management/v2/devauth/devices/count</code></td>
+                <td><code>int</code></td>
+              </tr>
+              <tr data-search="set_auth_status accept reject devauth">
+                <td><code>set_auth_status(device_id, auth_set_id, status)</code></td>
+                <td><span class="verb verb-put">PUT</span> <code>/api/management/v2/devauth/devices/{id}/auth/{aid}/status</code></td>
+                <td><code>None</code></td>
+              </tr>
+              <tr data-search="accept devauth approve">
+                <td><code>accept(device_id, auth_set_id)</code></td>
+                <td><span class="verb verb-put">PUT</span> <code>…/auth/{aid}/status</code> (<code>accepted</code>)</td>
+                <td><code>None</code></td>
+              </tr>
+              <tr data-search="reject devauth deny">
+                <td><code>reject(device_id, auth_set_id)</code></td>
+                <td><span class="verb verb-put">PUT</span> <code>…/auth/{aid}/status</code> (<code>rejected</code>)</td>
+                <td><code>None</code></td>
+              </tr>
+              <tr data-search="decommission delete devauth remove">
+                <td><code>decommission(device_id)</code></td>
+                <td><span class="verb verb-delete">DELETE</span> <code>/api/management/v2/devauth/devices/{id}</code></td>
+                <td><code>None</code></td>
+              </tr>
+              <tr data-search="inventory iter_inventory attributes">
+                <td><code>inventory(page=1, per_page=20)</code> / <code>iter_inventory()</code></td>
+                <td><span class="verb verb-get">GET</span> <code>/api/management/v1/inventory/devices</code></td>
+                <td><code>list[InventoryDevice]</code></td>
+              </tr>
+              <tr data-search="inventory_device attributes single">
+                <td><code>inventory_device(device_id)</code></td>
+                <td><span class="verb verb-get">GET</span> <code>/api/management/v1/inventory/devices/{id}</code></td>
+                <td><code>InventoryDevice</code></td>
+              </tr>
+              <tr data-search="deployments iter_deployments rollout">
+                <td><code>deployments(status=None, page=1, per_page=20)</code> / <code>iter_deployments()</code></td>
+                <td><span class="verb verb-get">GET</span> <code>/api/management/v1/deployments/deployments</code></td>
+                <td><code>list[Deployment]</code></td>
+              </tr>
+              <tr data-search="deployment single status">
+                <td><code>deployment(deployment_id)</code></td>
+                <td><span class="verb verb-get">GET</span> <code>/api/management/v1/deployments/deployments/{id}</code></td>
+                <td><code>Deployment</code></td>
+              </tr>
+              <tr data-search="create_deployment new rollout ota">
+                <td><code>create_deployment(deployment: NewDeployment)</code></td>
+                <td><span class="verb verb-post">POST</span> <code>/api/management/v1/deployments/deployments</code></td>
+                <td><code>str</code> (deployment id)</td>
+              </tr>
+              <tr data-search="abort_deployment cancel artifacts">
+                <td><code>abort_deployment(deployment_id)</code> / <code>artifacts()</code></td>
+                <td><span class="verb verb-put">PUT</span> <code>…/status</code> · <span class="verb verb-get">GET</span> <code>…/artifacts</code></td>
+                <td><code>None</code> / <code>list[Artifact]</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="empty-state" id="api-empty" hidden>
+          No endpoints match that query. Clear the search box or press <kbd class="kbd">Esc</kbd> to show all methods.
+        </p>
+      </section>
+
+      <section id="models" class="doc-section">
+        <h2>Models</h2>
+        <p>
+          All models inherit from a Pydantic v2 base configured with <code>extra="allow"</code>, so newer server fields never break deserialization and remain accessible via <code>model_extra</code>.
+        </p>
+        <ul class="prose-list">
+          <li><code>Device</code> &amp; <code>AuthSet</code> — device-auth identity data, status (<code>DeviceStatus</code> enum), timestamps, and public keys.</li>
+          <li><code>InventoryDevice</code> &amp; <code>Attribute</code> — includes <code>inv.attribute(name, scope=None)</code> for direct attribute lookup.</li>
+          <li><code>Deployment</code> &amp; <code>NewDeployment</code> — deployment status, artifact references, and null-stripped creation payloads.</li>
+          <li><code>Artifact</code> &amp; <code>ArtifactInfo</code> — artifact metadata, compatible device types, signature state, and byte size.</li>
+        </ul>
+      </section>
+
+      <section id="errors" class="doc-section">
+        <h2>Error Handling</h2>
+        <p>
+          Every SDK exception subclasses <code>MenderError</code>. Non-2xx server responses parse Mender's JSON <code>error</code> and <code>request_id</code> fields (falling back to <code>X-Men-Requestid</code> and plain text when a proxy responds).
+        </p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>errors_example.py</span>
+            <button class="copy-btn" type="button" data-copy-target="code-errors">Copy</button>
+          </div>
+          <pre><code id="code-errors">from mender import AuthenticationError, Mender, MenderAPIError, NotAuthenticatedError
+
+with Mender() as client:
+    try:
+        client.devices()
+    except NotAuthenticatedError:
+        print("Set MENDER_TOKEN or call client.login() first.")
+    except AuthenticationError as err:
+        print(f"Token rejected ({err.status_code}): {err.message}")
+    except MenderAPIError as err:
+        print(f"API error {err.status_code} [req={err.request_id}]: {err.message}")</code></pre>
+        </div>
+      </section>
+
+      <section id="cli" class="doc-section">
+        <h2>CLI &amp; Docker Wrapper</h2>
+        <p>
+          Installing the package registers the <code>mender-sdk</code> console script. For machines without Python or <code>uv</code>, <code>bin/mender-sdk-docker</code> detects Docker or Podman, forwards <code>MENDER_SERVER_URL</code> and <code>MENDER_TOKEN</code>, maps host UID/GID on POSIX, and runs the multi-stage container as a non-root user.
+        </p>
+      </section>
+
+      <section id="devcontainer" class="doc-section">
+        <h2>Dev Container</h2>
+        <p>
+          <code>.devcontainer/devcontainer.json</code> provisions Python 3.12, <code>uv</code>, Node.js 22, and VS Code extensions for Ruff and Mypy. Opening the repo in VS Code Dev Containers or GitHub Codespaces runs <code>uv sync --dev</code> automatically.
+        </p>
+      </section>
+
+      <section id="coverage" class="doc-section">
+        <h2>Testing &amp; Coverage</h2>
+        <p>
+          Unit tests mock HTTP traffic deterministically with <code>respx</code> and emit LCOV reports published via <code>covpages</code> on every push to <code>master</code>.
+        </p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>Verification commands</span>
+            <button class="copy-btn" type="button" data-copy-target="code-test">Copy</button>
+          </div>
+          <pre><code id="code-test">uv run pytest --cov=mender --cov-report=term-missing --cov-report=lcov:coverage/lcov.info
+uv run ruff check src tests
+uv run mypy src tests</code></pre>
+        </div>
+
+        <p>
+          Browse line-by-line coverage history and badges at <a href="./covpages/"><code>/covpages/</code></a>.
+        </p>
+      </section>
+
+      <footer class="doc-footer">
+        <p>MIT License · Andrew Chen (<code>yongjhih</code>)</p>
+        <p>
+          <a href="https://github.com/yongjhih/mender-sdk" target="_blank" rel="noopener noreferrer">Source</a>
+          ·
+          <a href="./covpages/">Coverage Report</a>
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

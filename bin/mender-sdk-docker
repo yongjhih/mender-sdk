@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+# ==============================================================================
+# mender-sdk-docker: Zero-dependency Docker/Podman wrapper for mender-sdk CLI
+#
+# Runs mender-sdk inside a lightweight container without requiring Python or uv
+# to be installed on the host machine.
+# ==============================================================================
+
+set -euo pipefail
+
+MENDER_SDK_IMAGE="${MENDER_SDK_IMAGE:-mender-sdk:latest}"
+
+# Detect container runtime (docker or podman)
+CONTAINER_RUNTIME=""
+if [ "${MENDER_SDK_NO_DOCKER:-0}" != "1" ]; then
+  if command -v docker >/dev/null 2>&1; then
+    CONTAINER_RUNTIME="docker"
+  elif command -v podman >/dev/null 2>&1; then
+    CONTAINER_RUNTIME="podman"
+  fi
+fi
+
+# Handle wrapper help before requiring a container runtime
+if [ "${1:-}" = "--help" ] || [ "${1:-}" = "-h" ] || [ "${1:-}" = "help" ]; then
+  cat <<EOF
+mender-sdk-docker: Zero-dependency Docker/Podman wrapper for mender-sdk CLI
+
+USAGE:
+  mender-sdk-docker [wrapper-command] [mender-sdk args...]
+
+WRAPPER COMMANDS:
+  build                 Build local Docker image (mender-sdk:latest)
+  pull                  Pull container image (\$MENDER_SDK_IMAGE)
+  --build [args...]     Build local image first, then run mender-sdk with args
+  help, --help          Show this wrapper help screen
+
+ENVIRONMENT VARIABLES:
+  MENDER_SDK_IMAGE      Container image (default: mender-sdk:latest)
+  MENDER_SERVER_URL     Forwarded to container
+  MENDER_TOKEN          Forwarded to container
+
+EXAMPLES:
+  mender-sdk-docker build
+  MENDER_TOKEN="..." mender-sdk-docker devices --status accepted
+  mender-sdk-docker --server https://hosted.mender.io login -u me@example.com
+EOF
+  exit 0
+fi
+
+if [ -z "$CONTAINER_RUNTIME" ]; then
+  echo "Error: Neither 'docker' nor 'podman' was found in your PATH." >&2
+  echo "Install Docker (https://docs.docker.com/get-docker/) or Podman, or run locally with:" >&2
+  echo "  uv run mender-sdk $*" >&2
+  exit 1
+fi
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+
+if [ "${1:-}" = "build" ]; then
+  shift
+  echo "Building local mender-sdk image ($MENDER_SDK_IMAGE)..." >&2
+  exec "$CONTAINER_RUNTIME" build -t "$MENDER_SDK_IMAGE" "$@" "$REPO_ROOT"
+fi
+
+if [ "${1:-}" = "pull" ]; then
+  shift
+  echo "Pulling $MENDER_SDK_IMAGE..." >&2
+  exec "$CONTAINER_RUNTIME" pull "$MENDER_SDK_IMAGE" "$@"
+fi
+
+if [ "${1:-}" = "--build" ]; then
+  shift
+  echo "Building local mender-sdk image ($MENDER_SDK_IMAGE)..." >&2
+  "$CONTAINER_RUNTIME" build -t "$MENDER_SDK_IMAGE" "$REPO_ROOT"
+fi
+
+TTY_FLAGS=()
+if [ -t 0 ] && [ -t 1 ]; then
+  TTY_FLAGS=(-it)
+else
+  TTY_FLAGS=(-i)
+fi
+
+USER_FLAGS=()
+case "$(uname -s)" in
+  MINGW*|CYGWIN*|MSYS*) ;;
+  *)
+    if [ "$(id -u)" != "0" ]; then
+      USER_FLAGS=(-u "$(id -u):$(id -g)")
+    fi
+    ;;
+esac
+
+ENV_FLAGS=()
+[ -n "${MENDER_SERVER_URL:-}" ] && ENV_FLAGS+=(-e MENDER_SERVER_URL)
+[ -n "${MENDER_TOKEN:-}" ] && ENV_FLAGS+=(-e MENDER_TOKEN)
+
+exec "$CONTAINER_RUNTIME" run --rm \
+  "${TTY_FLAGS[@]}" \
+  ${USER_FLAGS[@]+"${USER_FLAGS[@]}"} \
+  ${ENV_FLAGS[@]+"${ENV_FLAGS[@]}"} \
+  -v "$PWD:/workspace" \
+  -w /workspace \
+  "$MENDER_SDK_IMAGE" \
+  "$@"

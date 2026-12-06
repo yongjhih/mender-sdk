@@ -1,9 +1,22 @@
-.idea/
+# Python / uv
 __pycache__/
-.pytest_cache/
-.venv/
+*.py[cod]
 *.egg-info/
-.*.sw[p-z]
+.venv/
+dist/
+build/
+
+# Testing & linters
+.pytest_cache/
 .mypy_cache/
+.ruff_cache/
 .coverage
+coverage/
+htmlcov/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+.*.sw[p-z]
 *.orig
