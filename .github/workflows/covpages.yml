@@ -19,12 +19,12 @@ jobs:
       id-token: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@v10
         with:
           enable-cache: true
 
@@ -37,6 +37,11 @@ jobs:
       - name: Run tests with LCOV coverage
         run: uv run --python 3.12 pytest --cov=mender --cov-report=lcov:coverage/lcov.info
 
+      - name: Set up Node.js for covpages
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
       - name: Generate covpages report into docs/covpages
         env:
           COMMIT_SHA: ${{ github.sha }}
@@ -44,19 +49,18 @@ jobs:
           COMMIT_MSG: ${{ github.event.head_commit.message }}
           REPO_NAME: ${{ github.repository }}
         run: |
-          docker run --rm \
-            -u "$(id -u):$(id -g)" \
-            -v "${{ github.workspace }}:/workspace" \
-            -w /workspace \
-            ghcr.io/yongjhih/covpages:latest generate \
-              --input coverage/lcov.info \
-              --output docs/covpages \
-              --commit "$COMMIT_SHA" \
-              --branch "$BRANCH_NAME" \
-              --message "${COMMIT_MSG:-Update coverage report}" \
-              --repo "$REPO_NAME" \
-              --title "mender-sdk Coverage" \
-              --save-raw
+          git clone --depth 1 https://github.com/yongjhih/covpages.git /tmp/covpages
+          npm --prefix /tmp/covpages ci
+          npm --prefix /tmp/covpages run build
+          node /tmp/covpages/bin/covpages.js generate \
+            --input coverage/lcov.info \
+            --output docs/covpages \
+            --commit "$COMMIT_SHA" \
+            --branch "$BRANCH_NAME" \
+            --message "${COMMIT_MSG:-Update coverage report}" \
+            --repo "$REPO_NAME" \
+            --title "mender-sdk Coverage" \
+            --save-raw
 
       - name: Commit updated coverage report to default branch
         if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
@@ -69,11 +73,11 @@ jobs:
 
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: ./docs
 
@@ -90,4 +94,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

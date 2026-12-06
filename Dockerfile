@@ -3,7 +3,8 @@
 FROM ghcr.io/astral-sh/uv:0.6-python3.12-bookworm-slim AS builder
 
 ENV UV_COMPILE_BYTECODE=1 \
-    UV_LINK_MODE=copy
+    UV_LINK_MODE=copy \
+    UV_PROJECT_ENVIRONMENT=/opt/venv
 
 WORKDIR /app
 
@@ -18,7 +19,7 @@ RUN groupadd --system mender && useradd --system --gid mender --home-dir /home/m
 
 WORKDIR /workspace
 
-COPY --from=builder /app/.venv /opt/venv
+COPY --from=builder /opt/venv /opt/venv
 
 ENV PATH="/opt/venv/bin:$PATH" \
     PYTHONUNBUFFERED=1
